@@ -23,6 +23,7 @@
   <!-- Modern Formal Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 
@@ -320,14 +321,14 @@
             </blockquote>
 
             <div class="video-frame card-surface">
-              <div class="video-aspect">
-                <iframe
-                  src="https://www.youtube.com/embed/p5RU6qcqGo8"
-                  title="Tashfique Mahbub Jaami — Introduction Video"
-                  loading="lazy"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowfullscreen>
-                </iframe>
+              <div class="video-aspect" id="ytWrapper">
+                <button type="button" class="yt-lite" id="ytLiteBtn" data-yt-id="p5RU6qcqGo8" aria-label="Play Introduction Video">
+                  <img src="https://i.ytimg.com/vi/p5RU6qcqGo8/hqdefault.jpg" alt="Introduction Video Thumbnail" loading="lazy" decoding="async">
+                  <span class="yt-play-badge">
+                    <i class="fas fa-play" aria-hidden="true"></i>
+                    <span>Watch Intro</span>
+                  </span>
+                </button>
               </div>
             </div>
           </div>
@@ -1411,7 +1412,7 @@ protected void SubmitBtn_Click(object sender, EventArgs e)
         </div>
       </div>
       <div class="resume-frame-wrap">
-        <iframe src="resume.pdf" title="Tashfique Mahbub Jaami Resume PDF"></iframe>
+        <iframe id="resumeIframe" data-src="resume.pdf" title="Tashfique Mahbub Jaami Resume PDF"></iframe>
       </div>
     </div>
   </div>

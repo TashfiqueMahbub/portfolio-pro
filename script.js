@@ -114,7 +114,7 @@
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.01, rootMargin: '0px 0px 90px 0px' }
     );
     revealItems.forEach((el) => revealObserver.observe(el));
   } else {
@@ -140,7 +140,16 @@
     });
   }
 
-  window.addEventListener('scroll', updateActiveNav, { passive: true });
+  let navTicking = false;
+  window.addEventListener('scroll', () => {
+    if (!navTicking) {
+      navTicking = true;
+      requestAnimationFrame(() => {
+        updateActiveNav();
+        navTicking = false;
+      });
+    }
+  }, { passive: true });
   updateActiveNav();
 
   /* ---------- 5. Project Category Filters ---------- */
@@ -359,8 +368,9 @@
   closeCaseDrawerBtn?.addEventListener('click', closeCaseStudy);
   caseBackdrop?.addEventListener('click', closeCaseStudy);
 
-  /* ---------- 7. Resume Preview Modal ---------- */
+  /* ---------- 7. Resume Preview Modal & Lazy YouTube Facade ---------- */
   const resumeModal = $('#resumeModal');
+  const resumeIframe = $('#resumeIframe');
   const openResumeBtn = $('#openResumeBtn');
   const mobileResumeBtn = $('#mobileResumeBtn');
   const closeResumeModalBtn = $('#closeResumeModal');
@@ -368,10 +378,21 @@
   function openResumeModal() {
     if (!resumeModal) return;
     closeMobileDrawer();
+    if (resumeIframe && !resumeIframe.getAttribute('src')) {
+      resumeIframe.setAttribute('src', resumeIframe.getAttribute('data-src') || 'resume.pdf');
+    }
     resumeModal.hidden = false;
     document.body.style.overflow = 'hidden';
     closeResumeModalBtn?.focus();
   }
+
+  const ytLiteBtn = $('#ytLiteBtn');
+  const ytWrapper = $('#ytWrapper');
+  ytLiteBtn?.addEventListener('click', () => {
+    const vid = ytLiteBtn.getAttribute('data-yt-id');
+    if (!vid || !ytWrapper) return;
+    ytWrapper.innerHTML = `<iframe src="https://www.youtube.com/embed/${vid}?autoplay=1&rel=0" title="Tashfique Mahbub Jaami — Introduction Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+  });
 
   function closeResumeModal() {
     if (!resumeModal) return;
@@ -590,8 +611,9 @@
   /* ---------- 11. Executive Motion Enhancements ---------- */
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // A. Top Scroll Progress Bar
+  // A. Top Scroll Progress Bar (rAF-throttled)
   const scrollProgress = $('#scrollProgress');
+  let progTicking = false;
   function updateScrollProgress() {
     if (!scrollProgress) return;
     const scrollTop = window.scrollY;
@@ -599,7 +621,15 @@
     const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
     scrollProgress.style.width = `${pct}%`;
   }
-  window.addEventListener('scroll', updateScrollProgress, { passive: true });
+  window.addEventListener('scroll', () => {
+    if (!progTicking) {
+      progTicking = true;
+      requestAnimationFrame(() => {
+        updateScrollProgress();
+        progTicking = false;
+      });
+    }
+  }, { passive: true });
   updateScrollProgress();
 
   // B. Smooth Role Subtitle Rotator
@@ -659,7 +689,7 @@
   staggerGroups.forEach((selector) => {
     $$(selector).forEach((el, idx) => {
       el.classList.add('stagger-item');
-      el.style.setProperty('--stagger', `${idx * 90}ms`);
+      el.style.setProperty('--stagger', `${idx * 55}ms`);
       allStaggerItems.push(el);
     });
   });
@@ -674,7 +704,7 @@
           }
         });
       },
-      { threshold: 0.14 }
+      { threshold: 0.01, rootMargin: '0px 0px 75px 0px' }
     );
     allStaggerItems.forEach((el) => staggerObserver.observe(el));
   } else {
@@ -738,7 +768,7 @@
       heroCanvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const count = width < 680 ? 28 : 54;
+      const count = width < 680 ? 20 : 34;
       particles = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
@@ -1292,7 +1322,20 @@
 
   if (!prefersReducedMotion && isFinePointer && cursorRing) {
     let cx = -100, cy = -100, tx = -100, ty = -100;
+    let ringW = 28, ringH = 28;
     let ringVisible = false;
+    let cursorRaf = null;
+
+    function animateCursor() {
+      cx += (tx - cx) * 0.24;
+      cy += (ty - cy) * 0.24;
+      cursorRing.style.transform = `translate3d(${(cx - ringW / 2).toFixed(1)}px, ${(cy - ringH / 2).toFixed(1)}px, 0)`;
+      if (Math.abs(tx - cx) > 0.25 || Math.abs(ty - cy) > 0.25) {
+        cursorRaf = requestAnimationFrame(animateCursor);
+      } else {
+        cursorRaf = null;
+      }
+    }
 
     window.addEventListener('mousemove', (e) => {
       tx = e.clientX;
@@ -1301,7 +1344,8 @@
         ringVisible = true;
         cursorRing.classList.add('is-active');
       }
-    });
+      if (!cursorRaf) cursorRaf = requestAnimationFrame(animateCursor);
+    }, { passive: true });
 
     document.addEventListener('mouseleave', () => {
       ringVisible = false;
@@ -1314,26 +1358,19 @@
       if (proj) {
         cursorRing.classList.add('is-view');
         cursorRing.classList.remove('is-hover');
+        ringW = 64; ringH = 30;
         if (cursorLabel) cursorLabel.textContent = 'VIEW';
       } else if (interactive) {
         cursorRing.classList.add('is-hover');
         cursorRing.classList.remove('is-view');
+        ringW = 42; ringH = 42;
         if (cursorLabel) cursorLabel.textContent = '';
       } else {
         cursorRing.classList.remove('is-hover', 'is-view');
+        ringW = 28; ringH = 28;
         if (cursorLabel) cursorLabel.textContent = '';
       }
     });
-
-    function animateCursor() {
-      cx += (tx - cx) * 0.2;
-      cy += (ty - cy) * 0.2;
-      const w = cursorRing.offsetWidth || 28;
-      const h = cursorRing.offsetHeight || 28;
-      cursorRing.style.transform = `translate3d(${(cx - w / 2).toFixed(1)}px, ${(cy - h / 2).toFixed(1)}px, 0)`;
-      requestAnimationFrame(animateCursor);
-    }
-    requestAnimationFrame(animateCursor);
 
     // Magnetic Pull on Primary Buttons, Social Icons & AI FAB
     $$('.btn-primary, .social-btn, .ai-fab').forEach((el) => {
@@ -1354,7 +1391,7 @@
         const rect = card.getBoundingClientRect();
         const x = (e.clientX - rect.left) / rect.width - 0.5;
         const y = (e.clientY - rect.top) / rect.height - 0.5;
-        card.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg) translateY(-4px)`;
+        card.style.transform = `perspective(900px) rotateX(${(-y * 4).toFixed(2)}deg) rotateY(${(x * 4).toFixed(2)}deg) translateY(-4px)`;
       });
       card.addEventListener('mouseleave', () => {
         card.style.transform = '';
@@ -1362,10 +1399,10 @@
     });
   }
 
-  /* ---------- 19. Floating Section Progress Dots & Scroll Parallax ---------- */
+  /* ---------- 19. Floating Section Progress Dots (rAF-throttled, zero layout thrash) ---------- */
   const sectionDots = $$('.s-dot');
   const dotTargets = sectionDots.map((d) => $(d.getAttribute('href'))).filter(Boolean);
-  const portraitWrap = $('#portraitTiltCard');
+  let dotsTicking = false;
 
   function updateDotsAndParallax() {
     const pos = window.scrollY + window.innerHeight * 0.35;
@@ -1376,13 +1413,16 @@
     sectionDots.forEach((dot) => {
       dot.classList.toggle('active', dot.getAttribute('href') === `#${activeId}`);
     });
-
-    if (!prefersReducedMotion && portraitWrap && window.innerWidth > 980 && window.scrollY < 700) {
-      const offset = window.scrollY * 0.04;
-      portraitWrap.style.marginTop = `${offset.toFixed(1)}px`;
-    }
   }
-  window.addEventListener('scroll', updateDotsAndParallax, { passive: true });
+  window.addEventListener('scroll', () => {
+    if (!dotsTicking) {
+      dotsTicking = true;
+      requestAnimationFrame(() => {
+        updateDotsAndParallax();
+        dotsTicking = false;
+      });
+    }
+  }, { passive: true });
   updateDotsAndParallax();
 
   /* ---------- 20. Kinetic Text Decode / Scramble on Section Eyebrows ---------- */
@@ -1627,7 +1667,16 @@
     });
   }
 
-  window.addEventListener('scroll', updateTimeline, { passive: true });
+  let timelineTicking = false;
+  window.addEventListener('scroll', () => {
+    if (!timelineTicking) {
+      timelineTicking = true;
+      requestAnimationFrame(() => {
+        updateTimeline();
+        timelineTicking = false;
+      });
+    }
+  }, { passive: true });
   updateTimeline();
 
   /* ---------- 24. Interactive Live Machine Learning Sandbox (<canvas>) ---------- */
@@ -2231,7 +2280,7 @@
       else { walls.delete(k); el.classList.remove('is-wall'); }
     }
 
-    function seedMaze() {
+    function seedMaze(animate = true) {
       clearAnim();
       walls.clear();
       for (let r = 0; r < ROWS; r++) {
@@ -2243,10 +2292,10 @@
       // Guarantee immediate neighbors of start/end are open
       [[4, 3], [3, 2], [5, 2], [4, 15], [3, 16], [5, 16]].forEach(([r, c]) => walls.delete(keyOf(r, c)));
       buildGrid();
-      runPathfinding();
+      runPathfinding(animate);
     }
 
-    function runPathfinding() {
+    function runPathfinding(animate = true) {
       clearAnim();
       const startKey = keyOf(START.r, START.c);
       const endKey = keyOf(END.r, END.c);
@@ -2297,6 +2346,12 @@
       if (visEl) visEl.textContent = String(visitedOrder.length);
       if (lenEl) lenEl.textContent = found ? `${path.length + 1} steps` : 'Blocked';
 
+      if (!animate || prefersReducedMotion) {
+        visitedOrder.forEach((k) => $(`[data-rc="${k}"]`, pathGridEl)?.classList.add('is-visited'));
+        path.forEach((k) => $(`[data-rc="${k}"]`, pathGridEl)?.classList.add('is-path'));
+        return;
+      }
+
       visitedOrder.forEach((k, idx) => {
         animTimers.push(setTimeout(() => {
           $(`[data-rc="${k}"]`, pathGridEl)?.classList.add('is-visited');
@@ -2315,20 +2370,20 @@
       btn.addEventListener('click', () => {
         algo = btn.getAttribute('data-path-algo') || 'astar';
         $$('.path-algo-btn').forEach((b) => b.classList.toggle('active', b === btn));
-        runPathfinding();
+        runPathfinding(true);
       });
     });
 
-    $('#runPathBtn')?.addEventListener('click', runPathfinding);
-    $('#mazePathBtn')?.addEventListener('click', seedMaze);
+    $('#runPathBtn')?.addEventListener('click', () => runPathfinding(true));
+    $('#mazePathBtn')?.addEventListener('click', () => seedMaze(true));
     $('#clearPathBtn')?.addEventListener('click', () => {
       clearAnim();
       walls.clear();
       buildGrid();
-      runPathfinding();
+      runPathfinding(true);
     });
 
-    seedMaze();
+    seedMaze(false);
   }
 
   /* ---------- 30. Engineering Notes Reader, Recruiter Brief & URL Deep Links ---------- */
