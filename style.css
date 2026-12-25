@@ -3782,6 +3782,706 @@ kbd {
   }
 }
 
+/* ==========================================================================
+   AI/ML Project Visual, 2x2 Grids & Interactive ML Inference Playground
+   ========================================================================== */
+.skills-grid-4,
+.projects-grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.ai-project-visual {
+  background: #0b1120;
+}
+
+.ai-visual-mesh,
+.ai-visual-mesh svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.project-card:hover .ai-visual-mesh svg {
+  transform: scale(1.04);
+  transition: transform 0.5s var(--ease);
+}
+
+/* ML Playground Card */
+.ml-lab {
+  margin-top: 22px;
+  overflow: hidden;
+}
+
+.ml-panel-head {
+  flex-wrap: wrap;
+}
+
+.ml-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ml-mode-switch {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  gap: 4px;
+}
+
+.ml-mode-btn {
+  padding: 6px 11px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.ml-mode-btn.active {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.ml-stage-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.95fr;
+  align-items: stretch;
+}
+
+.ml-canvas-box {
+  position: relative;
+  background: #0b1120;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+}
+
+.ml-canvas-box canvas {
+  width: 100%;
+  height: 310px;
+  display: block;
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+
+.ml-canvas-hint {
+  position: absolute;
+  bottom: 10px;
+  left: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #94a3b8;
+  background: rgba(15, 23, 42, 0.78);
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
+.ml-telemetry {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ml-telemetry h4 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.ml-telemetry p {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.ml-metrics-grid {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.ml-metric {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-alt);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ml-metric-lbl {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.ml-metric-val {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+@media (max-width: 900px) {
+  .ml-stage-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ml-canvas-box {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+@media (max-width: 680px) {
+  .skills-grid-4,
+  .projects-grid-2,
+  .ml-metrics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ml-canvas-box canvas {
+    height: 250px;
+  }
+
+  .ml-telemetry {
+    padding: 18px;
+  }
+}
+
+/* ==========================================================================
+   All-6 Advanced Engineering UI Upgrades (Palettes, Workbench, MLP, SQL, A*, Notes)
+   ========================================================================== */
+
+/* 1. Multi-Accent Executive Theme Palettes */
+[data-accent="violet"] {
+  --accent: #7c3aed;
+  --accent-hover: #6d28d9;
+  --accent-soft: rgba(124, 58, 237, 0.1);
+  --accent-border: rgba(124, 58, 237, 0.3);
+}
+[data-theme="dark"][data-accent="violet"] {
+  --accent: #a78bfa;
+  --accent-hover: #c4b5fd;
+  --accent-soft: rgba(167, 139, 250, 0.15);
+  --accent-border: rgba(167, 139, 250, 0.38);
+}
+
+[data-accent="emerald"] {
+  --accent: #059669;
+  --accent-hover: #047857;
+  --accent-soft: rgba(5, 150, 105, 0.1);
+  --accent-border: rgba(5, 150, 105, 0.3);
+}
+[data-theme="dark"][data-accent="emerald"] {
+  --accent: #34d399;
+  --accent-hover: #6ee7b7;
+  --accent-soft: rgba(52, 211, 153, 0.15);
+  --accent-border: rgba(52, 211, 153, 0.36);
+}
+
+[data-accent="amber"] {
+  --accent: #d97706;
+  --accent-hover: #b45309;
+  --accent-soft: rgba(217, 119, 6, 0.1);
+  --accent-border: rgba(217, 119, 6, 0.3);
+}
+[data-theme="dark"][data-accent="amber"] {
+  --accent: #fbbf24;
+  --accent-hover: #fcd34d;
+  --accent-soft: rgba(251, 191, 36, 0.14);
+  --accent-border: rgba(251, 191, 36, 0.36);
+}
+
+.accent-picker-wrap {
+  position: relative;
+}
+
+.accent-swatch-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.accent-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 176px;
+  padding: 6px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.accent-popover[hidden] {
+  display: none;
+}
+
+.accent-opt {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+}
+
+.accent-opt:hover,
+.accent-opt.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.sw {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.sw-cobalt { background: #2563eb; }
+.sw-violet { background: #8b5cf6; }
+.sw-emerald { background: #10b981; }
+.sw-amber { background: #f59e0b; }
+
+/* 2. 5-Tab Engineering Workbench Shell */
+.workbench-shell {
+  margin-top: 26px;
+}
+
+.workbench-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 14px;
+}
+
+.workbench-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.wb-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: 8px;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.wb-tab:hover {
+  color: var(--text);
+  background: var(--surface-subtle);
+}
+
+.wb-tab.active {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.wb-pane[hidden] {
+  display: none;
+}
+
+.wb-pane .ml-lab,
+.wb-pane .diff-lab {
+  margin-top: 0;
+}
+
+/* 3. Neural Network Forward-Pass Sliders */
+.mlp-sliders {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin: 4px 0;
+}
+
+.mlp-slider-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.mlp-slider-row span {
+  display: flex;
+  justify-content: space-between;
+}
+
+.mlp-slider-row strong {
+  font-family: var(--font-mono);
+  color: var(--accent);
+}
+
+.mlp-slider-row input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* 4. Interactive SQL Schema & Query Explorer */
+.sql-lab {
+  overflow: hidden;
+}
+
+.sql-preset-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sql-preset-btn,
+.path-algo-btn {
+  padding: 6px 11px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.path-algo-btn {
+  border: 0;
+  background: transparent;
+}
+
+.sql-preset-btn.active,
+.path-algo-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.sql-erd-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+}
+
+.erd-box {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-alt);
+  color: var(--text-secondary);
+}
+
+.erd-box strong {
+  color: var(--accent);
+}
+
+.erd-rel {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.sql-body-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+}
+
+.sql-query-pane {
+  background: #0b1120;
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sql-query-pane pre {
+  padding: 18px;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.65;
+  overflow-x: auto;
+}
+
+.sql-result-pane {
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--border);
+}
+
+.sql-result-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.sql-table-wrap {
+  padding: 14px 18px;
+  overflow-x: auto;
+}
+
+.sql-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+
+.sql-table th,
+.sql-table td {
+  padding: 9px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.sql-table th {
+  color: var(--text-muted);
+  font-weight: 600;
+  background: var(--bg-alt);
+}
+
+/* 5. A* vs. BFS Ghost Pathfinding Grid */
+.path-lab {
+  overflow: hidden;
+}
+
+.path-stage {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.path-grid {
+  display: grid;
+  grid-template-columns: repeat(19, 1fr);
+  gap: 3px;
+  background: var(--bg-alt);
+  padding: 8px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  user-select: none;
+  touch-action: none;
+}
+
+.path-cell {
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.path-cell.is-wall {
+  background: #1e293b;
+  border-color: #334155;
+  transform: scale(0.94);
+}
+[data-theme="light"] .path-cell.is-wall {
+  background: #0f172a;
+}
+
+.path-cell.is-start {
+  background: #22c55e !important;
+  border-color: #16a34a !important;
+}
+
+.path-cell.is-end {
+  background: #ef4444 !important;
+  border-color: #dc2626 !important;
+}
+
+.path-cell.is-visited {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+
+.path-cell.is-path {
+  background: #38bdf8 !important;
+  border-color: #0284c7 !important;
+  transform: scale(1.05);
+}
+
+.path-stats-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+.path-tip {
+  margin-left: auto;
+  color: var(--text-muted);
+}
+
+/* 6. Engineering Notes (Micro-Blog) & Reader Drawer */
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.note-card {
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.note-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.note-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.note-read-time {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.note-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.note-card p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+.note-open-btn {
+  background: transparent;
+  border: 0;
+  padding: 4px 0 0;
+  cursor: pointer;
+  width: fit-content;
+}
+
+.drawer-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.article-prose {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-size: 0.94rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.article-prose h4 {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-top: 6px;
+}
+
+.article-prose pre {
+  background: #0b1120;
+  color: #e2e8f0;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 980px) {
+  .sql-body-grid,
+  .notes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sql-result-pane {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+}
+
+@media (max-width: 680px) {
+  .path-grid {
+    grid-template-columns: repeat(19, 1fr);
+    gap: 2px;
+    padding: 5px;
+  }
+
+  .path-tip {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+
 /* Accessibility: Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   html {

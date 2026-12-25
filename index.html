@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tashfique Mahbub Jaami — Software Engineer & .NET Developer</title>
-  <meta name="description" content="Portfolio of Tashfique Mahbub Jaami, Computer Science & Engineering student at AIUB specializing in C#, .NET, SQL Server, C++, and clean software architecture.">
+  <title>Tashfique Mahbub Jaami — .NET &amp; AI/ML Software Developer</title>
+  <meta name="description" content="Portfolio of Tashfique Mahbub Jaami, Computer Science & Engineering student at AIUB specializing in C#, .NET, Applied AI/ML, NLP, SQL Server, and C++.">
   <meta name="author" content="Tashfique Mahbub Jaami">
   <meta name="theme-color" content="#0f172a">
 
@@ -28,7 +28,7 @@
 
   <link rel="stylesheet" href="style.css">
 
-  <!-- Prevent theme flash on load -->
+  <!-- Prevent theme & accent flash on load -->
   <script>
     (function () {
       try {
@@ -38,6 +38,8 @@
         } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
           document.documentElement.setAttribute('data-theme', 'dark');
         }
+        var accent = localStorage.getItem('tmj-accent');
+        if (accent) document.documentElement.setAttribute('data-accent', accent);
       } catch (e) {}
     })();
   </script>
@@ -48,7 +50,7 @@
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Tashfique Mahbub Jaami",
-    "jobTitle": "Computer Science & Engineering Student | .NET Developer",
+    "jobTitle": "Computer Science & Engineering Student | .NET & AI/ML Developer",
     "affiliation": {
       "@type": "CollegeOrUniversity",
       "name": "American International University-Bangladesh (AIUB)"
@@ -79,6 +81,7 @@
     <a href="#projects" class="s-dot" data-label="Projects" aria-label="Projects"></a>
     <a href="#lab" class="s-dot" data-label="Engineering Lab" aria-label="Engineering Lab"></a>
     <a href="#education" class="s-dot" data-label="Journey & Edu" aria-label="Education"></a>
+    <a href="#notes" class="s-dot" data-label="Engineering Notes" aria-label="Engineering Notes"></a>
     <a href="#contact" class="s-dot" data-label="Contact" aria-label="Contact"></a>
   </nav>
 
@@ -96,7 +99,8 @@
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#projects">Projects</a></li>
-        <li><a href="#lab">Architecture</a></li>
+        <li><a href="#lab">Lab</a></li>
+        <li><a href="#notes">Notes</a></li>
         <li><a href="#education">Education</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -106,6 +110,18 @@
           <i class="fas fa-terminal" aria-hidden="true"></i>
           <kbd>Ctrl K</kbd>
         </button>
+
+        <div class="accent-picker-wrap">
+          <button type="button" class="icon-btn accent-btn" id="accentToggleBtn" aria-label="Change accent color palette" aria-expanded="false" title="Accent Palette">
+            <span class="accent-swatch-dot" aria-hidden="true"></span>
+          </button>
+          <div class="accent-popover" id="accentPopover" hidden role="menu" aria-label="Select accent color">
+            <button type="button" class="accent-opt" data-set-accent="cobalt" role="menuitem"><span class="sw sw-cobalt"></span>Cobalt (.NET)</button>
+            <button type="button" class="accent-opt" data-set-accent="violet" role="menuitem"><span class="sw sw-violet"></span>Violet (AI/ML)</button>
+            <button type="button" class="accent-opt" data-set-accent="emerald" role="menuitem"><span class="sw sw-emerald"></span>Emerald (Systems)</button>
+            <button type="button" class="accent-opt" data-set-accent="amber" role="menuitem"><span class="sw sw-amber"></span>Amber (Executive)</button>
+          </div>
+        </div>
 
         <button type="button" class="icon-btn" id="soundToggle" aria-label="Toggle subtle UI sound effects" aria-pressed="false" title="UI Sound Effects (Off)">
           <i class="fas fa-volume-xmark" id="soundIcon" aria-hidden="true"></i>
@@ -138,6 +154,7 @@
       <li><a href="#skills">Skills</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#lab">Architecture Lab</a></li>
+      <li><a href="#notes">Engineering Notes</a></li>
       <li><a href="#education">Education</a></li>
       <li><a href="#leadership">Leadership</a></li>
       <li><a href="#endorsement">Endorsement</a></li>
@@ -162,24 +179,24 @@
         <div class="hero-content">
           <div class="status-pill hero-anim" style="--delay: 0ms;">
             <span class="status-dot" aria-hidden="true"></span>
-            <span>Open to .NET &amp; Software Engineering Internships</span>
+            <span>Open to .NET, AI/ML &amp; Software Engineering Internships</span>
           </div>
 
           <h1 class="hero-title hero-anim" style="--delay: 90ms;">Tashfique Mahbub Jaami</h1>
           <p class="hero-role hero-anim" style="--delay: 170ms;">
             Computer Science &amp; Engineering Student &middot;
-            <span class="role-rotator accent-text" id="roleRotator" aria-live="polite">.NET &amp; Backend Developer</span>
+            <span class="role-rotator accent-text" id="roleRotator" aria-live="polite">.NET &amp; AI/ML Developer</span>
           </p>
 
           <p class="hero-summary hero-anim" style="--delay: 250ms;">
-            I design and build structured, maintainable software using C#, the .NET ecosystem, SQL Server, and C++. Grounded in algorithms and object-oriented architecture, I focus on turning complex requirements into dependable systems.
+            I design and build structured, maintainable software using C#, the .NET ecosystem, SQL Server, Python, and Applied AI/ML. Grounded in algorithms, NLP retrieval, and object-oriented architecture, I turn complex data and business rules into dependable systems.
           </p>
 
           <div class="hero-focus-tags hero-anim" style="--delay: 320ms;" aria-label="Core Focus Areas">
             <span><i class="fas fa-layer-group" aria-hidden="true"></i> C# / .NET</span>
+            <span><i class="fas fa-brain" aria-hidden="true"></i> AI / ML &amp; NLP</span>
             <span><i class="fas fa-database" aria-hidden="true"></i> SQL &amp; DBMS</span>
             <span><i class="fas fa-microchip" aria-hidden="true"></i> C++ &amp; DSA</span>
-            <span><i class="fas fa-shield-halved" aria-hidden="true"></i> Secure Systems</span>
           </div>
 
           <div class="hero-actions hero-anim" style="--delay: 400ms;">
@@ -224,22 +241,24 @@
       <div class="tech-ribbon-track">
         <div class="tech-ribbon-group">
           <span><i class="fas fa-code" aria-hidden="true"></i> C# / .NET</span>
+          <span><i class="fas fa-brain" aria-hidden="true"></i> Applied AI / ML</span>
+          <span><i class="fab fa-python" aria-hidden="true"></i> Python &amp; NumPy</span>
+          <span><i class="fas fa-magnifying-glass-chart" aria-hidden="true"></i> NLP &amp; TF-IDF</span>
           <span><i class="fas fa-database" aria-hidden="true"></i> SQL Server</span>
           <span><i class="fas fa-microchip" aria-hidden="true"></i> C++ &amp; DSA</span>
           <span><i class="fab fa-java" aria-hidden="true"></i> Java OOP</span>
           <span><i class="fas fa-layer-group" aria-hidden="true"></i> Layered Architecture</span>
-          <span><i class="fas fa-shield-halved" aria-hidden="true"></i> Secure Auth</span>
-          <span><i class="fab fa-js" aria-hidden="true"></i> JavaScript ES6+</span>
           <span><i class="fab fa-git-alt" aria-hidden="true"></i> Git &amp; GitHub</span>
         </div>
         <div class="tech-ribbon-group" aria-hidden="true">
           <span><i class="fas fa-code"></i> C# / .NET</span>
+          <span><i class="fas fa-brain"></i> Applied AI / ML</span>
+          <span><i class="fab fa-python"></i> Python &amp; NumPy</span>
+          <span><i class="fas fa-magnifying-glass-chart"></i> NLP &amp; TF-IDF</span>
           <span><i class="fas fa-database"></i> SQL Server</span>
           <span><i class="fas fa-microchip"></i> C++ &amp; DSA</span>
           <span><i class="fab fa-java"></i> Java OOP</span>
           <span><i class="fas fa-layer-group"></i> Layered Architecture</span>
-          <span><i class="fas fa-shield-halved"></i> Secure Auth</span>
-          <span><i class="fab fa-js"></i> JavaScript ES6+</span>
           <span><i class="fab fa-git-alt"></i> Git &amp; GitHub</span>
         </div>
       </div>
@@ -256,7 +275,7 @@
         <div class="about-grid">
           <div class="about-narrative card-surface">
             <p class="lead-text">
-              I am an undergraduate Computer Science &amp; Engineering student at American International University-Bangladesh (AIUB), specializing in C#, .NET, relational databases, and core algorithmic problem solving.
+              I am an undergraduate Computer Science &amp; Engineering student at American International University-Bangladesh (AIUB), specializing in C#, .NET, Applied AI/ML, relational databases, and algorithmic problem solving.
             </p>
             <p>
               My engineering approach prioritizes clarity over complexity: layered architecture, clean object-oriented boundaries, and readable code that scales cleanly as requirements evolve. Alongside software development, my background in Model United Nations and English debating has sharpened my technical communication and team leadership.
@@ -282,6 +301,10 @@
                 <i class="fas fa-download" aria-hidden="true"></i>
                 <span>Download Resume (PDF)</span>
               </a>
+              <button type="button" class="btn btn-outline btn-sm" id="copyRecruiterBriefBtn">
+                <i class="fas fa-clipboard-check" aria-hidden="true"></i>
+                <span>Copy Recruiter Brief</span>
+              </button>
               <a href="https://github.com/MightyMahbub" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
                 <i class="fab fa-github" aria-hidden="true"></i>
                 <span>GitHub Profile</span>
@@ -328,33 +351,50 @@
           </div>
           <div class="radar-info">
             <span class="mono-tag">Engineering Balance Matrix</span>
-            <h3>Full-Spectrum CS &amp; .NET Capability</h3>
+            <h3>Full-Spectrum .NET, AI/ML &amp; CS</h3>
             <p id="radarDetailText">Click or hover any axis below to inspect coursework and project depth across each domain.</p>
             <div class="radar-axis-pills" id="radarAxisPills">
               <button type="button" class="radar-pill active" data-axis="0">C# / .NET &middot; 90%</button>
-              <button type="button" class="radar-pill" data-axis="1">SQL &amp; DBMS &middot; 85%</button>
-              <button type="button" class="radar-pill" data-axis="2">C++ &amp; DSA &middot; 86%</button>
-              <button type="button" class="radar-pill" data-axis="3">Java OOP &middot; 82%</button>
-              <button type="button" class="radar-pill" data-axis="4">Web &amp; APIs &middot; 80%</button>
+              <button type="button" class="radar-pill" data-axis="1">AI / ML &amp; NLP &middot; 84%</button>
+              <button type="button" class="radar-pill" data-axis="2">SQL &amp; DBMS &middot; 85%</button>
+              <button type="button" class="radar-pill" data-axis="3">C++ &amp; DSA &middot; 86%</button>
+              <button type="button" class="radar-pill" data-axis="4">Java &amp; Web &middot; 82%</button>
               <button type="button" class="radar-pill" data-axis="5">Leadership &middot; 92%</button>
             </div>
           </div>
         </div>
 
-        <div class="skills-grid">
+        <div class="skills-grid skills-grid-4">
           <article class="skill-card card-surface">
             <div class="skill-card-head">
               <span class="skill-icon"><i class="fas fa-code" aria-hidden="true"></i></span>
               <h3>Languages &amp; Web</h3>
             </div>
-            <p class="skill-desc">Primary stack for backend systems, object-oriented applications, and web interfaces.</p>
+            <p class="skill-desc">Primary stack for backend systems, ML scripting, and modern web interfaces.</p>
             <ul class="pill-list">
               <li class="pill-highlight">C# / .NET</li>
+              <li class="pill-highlight">Python</li>
               <li class="pill-highlight">SQL / SQL Server</li>
               <li>C++</li>
               <li>Java</li>
               <li>JavaScript (ES6+)</li>
               <li>HTML5 &amp; CSS3</li>
+            </ul>
+          </article>
+
+          <article class="skill-card card-surface">
+            <div class="skill-card-head">
+              <span class="skill-icon"><i class="fas fa-brain" aria-hidden="true"></i></span>
+              <h3>AI &amp; Machine Learning</h3>
+            </div>
+            <p class="skill-desc">Applied statistical modeling, client-side NLP retrieval, and predictive analytics.</p>
+            <ul class="pill-list">
+              <li class="pill-highlight">NLP &amp; TF-IDF Retrieval</li>
+              <li class="pill-highlight">Regression &amp; K-Means</li>
+              <li>Feature Engineering</li>
+              <li>Scikit-learn &amp; NumPy</li>
+              <li>ML.NET Foundations</li>
+              <li>Model Evaluation (MSE / R&sup2;)</li>
             </ul>
           </article>
 
@@ -417,6 +457,7 @@
           <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
             <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
             <button type="button" class="filter-btn" data-filter="dotnet" role="tab" aria-selected="false">.NET &amp; Backend</button>
+            <button type="button" class="filter-btn" data-filter="aiml" role="tab" aria-selected="false">AI &amp; ML</button>
             <button type="button" class="filter-btn" data-filter="systems" role="tab" aria-selected="false">Systems &amp; OOP</button>
             <button type="button" class="filter-btn" data-filter="web" role="tab" aria-selected="false">Web &amp; APIs</button>
           </div>
@@ -458,7 +499,51 @@
         </article>
 
         <!-- PROJECT GRID -->
-        <div class="projects-grid">
+        <div class="projects-grid projects-grid-2">
+          <article class="project-card card-surface" data-category="aiml">
+            <div class="project-card-media ai-project-visual">
+              <div class="ai-visual-mesh" aria-hidden="true">
+                <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice">
+                  <defs>
+                    <linearGradient id="aiGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#0f172a"/>
+                      <stop offset="100%" stop-color="#1e3a8a"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="400" height="220" fill="url(#aiGrad)"/>
+                  <g stroke="rgba(56,189,248,0.32)" stroke-width="1.3">
+                    <line x1="70" y1="60" x2="195" y2="50"/><line x1="70" y1="60" x2="195" y2="110"/><line x1="70" y1="60" x2="195" y2="170"/>
+                    <line x1="70" y1="115" x2="195" y2="50"/><line x1="70" y1="115" x2="195" y2="110"/><line x1="70" y1="115" x2="195" y2="170"/>
+                    <line x1="70" y1="170" x2="195" y2="110"/><line x1="70" y1="170" x2="195" y2="170"/>
+                    <line x1="195" y1="50" x2="325" y2="85"/><line x1="195" y1="110" x2="325" y2="85"/><line x1="195" y1="110" x2="325" y2="145"/><line x1="195" y1="170" x2="325" y2="145"/>
+                  </g>
+                  <g fill="#38bdf8">
+                    <circle cx="70" cy="60" r="6"/><circle cx="70" cy="115" r="6"/><circle cx="70" cy="170" r="6"/>
+                    <circle cx="195" cy="50" r="7"/><circle cx="195" cy="110" r="8" fill="#60a5fa"/><circle cx="195" cy="170" r="7"/>
+                    <circle cx="325" cy="85" r="8" fill="#22c55e"/><circle cx="325" cy="145" r="8" fill="#38bdf8"/>
+                  </g>
+                </svg>
+              </div>
+              <span class="project-year-tag">AI / ML &middot; 2026</span>
+            </div>
+            <div class="project-card-body">
+              <div class="project-meta-line">
+                <span class="mono-tag">NLP &amp; TF-IDF</span>
+                <span class="mono-tag">Regression &amp; K-Means</span>
+              </div>
+              <h3>NLP Role-Fit &amp; Live ML Inference Engine</h3>
+              <p>Zero-latency client-side NLP retrieval assistant, job-description skill alignment scorer, and interactive 2D Gradient-Descent / K-Means clustering lab.</p>
+              <div class="project-card-actions">
+                <button type="button" class="btn btn-outline btn-sm case-study-trigger" data-project="ai-ml-engine">
+                  <span>Case Study</span>
+                </button>
+                <a href="#mlPlayground" class="text-link">
+                  <i class="fas fa-flask" aria-hidden="true"></i> Try Live ML Lab <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
           <article class="project-card card-surface" data-category="systems">
             <div class="project-card-media">
               <img src="assets/football.jpg" alt="Football Manager Java System" width="600" height="360" loading="lazy">
@@ -548,7 +633,7 @@
               <span class="gh-stat-lbl">Followers</span>
             </div>
             <div class="gh-stat">
-              <span class="gh-stat-val" id="ghPrimary">C# / C++</span>
+              <span class="gh-stat-val" id="ghPrimary">C# / AI-ML</span>
               <span class="gh-stat-lbl">Core Stack</span>
             </div>
           </div>
@@ -651,6 +736,7 @@
 
             <div class="cli-chips" aria-label="Quick CLI commands">
               <button type="button" class="cli-chip" data-cmd="whoami">whoami</button>
+              <button type="button" class="cli-chip" data-cmd="ai">ai</button>
               <button type="button" class="cli-chip" data-cmd="stack">stack</button>
               <button type="button" class="cli-chip" data-cmd="projects">projects</button>
               <button type="button" class="cli-chip" data-cmd="education">education</button>
@@ -665,21 +751,211 @@
           </div>
         </div>
 
-        <!-- 3. INTERACTIVE BEFORE VS AFTER CODE ARCHITECTURE SLIDER -->
-        <div class="diff-lab card-surface">
-          <div class="lab-panel-head">
-            <div class="lab-panel-title">
-              <span class="lab-dot" aria-hidden="true"></span>
-              <h3>Code Craft Comparison &mdash; Drag to Inspect</h3>
-            </div>
-            <span class="mono-tag">Coupled Legacy vs. Layered .NET</span>
+        <!-- 5-TAB INTERACTIVE ENGINEERING WORKBENCH -->
+        <div class="workbench-shell" id="mlPlayground">
+          <div class="workbench-tabs" role="tablist" aria-label="Interactive Engineering Simulators">
+            <button type="button" class="wb-tab active" data-wb-tab="ml" role="tab" aria-selected="true">
+              <i class="fas fa-chart-line" aria-hidden="true"></i> 2D ML Inference
+            </button>
+            <button type="button" class="wb-tab" data-wb-tab="mlp" role="tab" aria-selected="false">
+              <i class="fas fa-network-wired" aria-hidden="true"></i> Neural Network (MLP)
+            </button>
+            <button type="button" class="wb-tab" data-wb-tab="sql" role="tab" aria-selected="false">
+              <i class="fas fa-database" aria-hidden="true"></i> SQL Schema &amp; Queries
+            </button>
+            <button type="button" class="wb-tab" data-wb-tab="path" role="tab" aria-selected="false">
+              <i class="fas fa-ghost" aria-hidden="true"></i> A* vs BFS Pathfinding
+            </button>
+            <button type="button" class="wb-tab" data-wb-tab="diff" role="tab" aria-selected="false">
+              <i class="fas fa-code-compare" aria-hidden="true"></i> .NET Code Diff
+            </button>
           </div>
 
-          <div class="diff-stage" id="diffStage">
-            <!-- UNDERLAY: CLEAN LAYERED .NET CODE -->
-            <div class="diff-pane diff-pane-after">
-              <span class="diff-badge diff-badge-good"><i class="fas fa-check-circle" aria-hidden="true"></i> Jaami's Layered .NET</span>
-              <pre><code>// Clean DI + Parameterized Repository + DTO Validation
+          <!-- PANE 1: 2D LIVE MACHINE LEARNING PLAYGROUND -->
+          <div class="wb-pane" data-wb-pane="ml">
+            <div class="ml-lab card-surface">
+              <div class="lab-panel-head ml-panel-head">
+                <div class="lab-panel-title">
+                  <span class="lab-dot" aria-hidden="true"></span>
+                  <h3>Interactive Machine Learning Inference Sandbox</h3>
+                </div>
+                <div class="ml-controls">
+                  <div class="ml-mode-switch" role="tablist" aria-label="Machine Learning Algorithm">
+                    <button type="button" class="ml-mode-btn active" data-ml-mode="regression" role="tab" aria-selected="true">Linear Regression (GD)</button>
+                    <button type="button" class="ml-mode-btn" data-ml-mode="kmeans" role="tab" aria-selected="false">K-Means (k=3)</button>
+                  </div>
+                  <button type="button" class="btn btn-outline btn-sm" id="mlSeedBtn">Randomize</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="mlClearBtn">Clear</button>
+                </div>
+              </div>
+
+              <div class="ml-stage-grid">
+                <div class="ml-canvas-box">
+                  <canvas id="mlSandboxCanvas" width="640" height="320" aria-label="Interactive 2D Machine Learning Feature Space — click or tap to plot data points"></canvas>
+                  <span class="ml-canvas-hint"><i class="fas fa-hand-pointer" aria-hidden="true"></i> Click or tap anywhere to add data points</span>
+                </div>
+
+                <div class="ml-telemetry">
+                  <span class="mono-tag" id="mlAlgoTag">Supervised &middot; Linear Regression</span>
+                  <h4 id="mlModelTitle">Real-Time Ordinary Least Squares &amp; Residuals</h4>
+                  <p id="mlModelDesc">Fits a continuous predictive line y = wx + b across your 2D feature space, updating parameters and R&sup2; goodness-of-fit instantaneously.</p>
+
+                  <div class="ml-metrics-grid">
+                    <div class="ml-metric">
+                      <span class="ml-metric-lbl" id="mlMetric1Lbl">Model Equation</span>
+                      <span class="ml-metric-val" id="mlMetric1Val">y = 0.00x + 0.00</span>
+                    </div>
+                    <div class="ml-metric">
+                      <span class="ml-metric-lbl" id="mlMetric2Lbl">R&sup2; / Fit Score</span>
+                      <span class="ml-metric-val" id="mlMetric2Val">0.000</span>
+                    </div>
+                    <div class="ml-metric">
+                      <span class="ml-metric-lbl" id="mlMetric3Lbl">MSE Loss</span>
+                      <span class="ml-metric-val" id="mlMetric3Val">0.0000</span>
+                    </div>
+                    <div class="ml-metric">
+                      <span class="ml-metric-lbl">Sample Count (N)</span>
+                      <span class="ml-metric-val" id="mlSampleCount">0</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANE 2: INTERACTIVE NEURAL NETWORK FORWARD-PASS VISUALIZER -->
+          <div class="wb-pane" data-wb-pane="mlp" hidden>
+            <div class="ml-lab card-surface">
+              <div class="lab-panel-head ml-panel-head">
+                <div class="lab-panel-title">
+                  <span class="lab-dot" aria-hidden="true"></span>
+                  <h3>3-Layer Perceptron Forward-Pass Visualizer (ReLU &rarr; Sigmoid)</h3>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" id="mlpRandomWeightsBtn">Randomize Weights</button>
+              </div>
+              <div class="ml-stage-grid">
+                <div class="ml-canvas-box">
+                  <canvas id="mlpCanvas" width="640" height="320" aria-label="Neural Network Forward Propagation Graph"></canvas>
+                  <span class="ml-canvas-hint">Edge opacity &amp; thickness scale with live synaptic activation (w &middot; a)</span>
+                </div>
+                <div class="ml-telemetry">
+                  <span class="mono-tag">Feed-Forward MLP &middot; [3 &rarr; 4 &rarr; 1]</span>
+                  <h4>Adjust Input Feature Vector</h4>
+                  <div class="mlp-sliders">
+                    <label class="mlp-slider-row">
+                      <span>x&#8321; (Technical Match) <strong id="mlpVal1">0.80</strong></span>
+                      <input type="range" id="mlpIn1" min="-1" max="1" step="0.05" value="0.80">
+                    </label>
+                    <label class="mlp-slider-row">
+                      <span>x&#8322; (Architecture Depth) <strong id="mlpVal2">0.65</strong></span>
+                      <input type="range" id="mlpIn2" min="-1" max="1" step="0.05" value="0.65">
+                    </label>
+                    <label class="mlp-slider-row">
+                      <span>x&#8323; (Complexity Noise) <strong id="mlpVal3">-0.25</strong></span>
+                      <input type="range" id="mlpIn3" min="-1" max="1" step="0.05" value="-0.25">
+                    </label>
+                  </div>
+                  <div class="ml-metrics-grid">
+                    <div class="ml-metric">
+                      <span class="ml-metric-lbl">Sigmoid Output &sigma;(z)</span>
+                      <span class="ml-metric-val" id="mlpOutProb">0.000</span>
+                    </div>
+                    <div class="ml-metric">
+                      <span class="ml-metric-lbl">Predicted Class</span>
+                      <span class="ml-metric-val" id="mlpOutClass">Positive (1)</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANE 3: INTERACTIVE SQL QUERY & SCHEMA EXPLORER -->
+          <div class="wb-pane" data-wb-pane="sql" hidden>
+            <div class="sql-lab card-surface">
+              <div class="lab-panel-head ml-panel-head">
+                <div class="lab-panel-title">
+                  <span class="lab-dot" aria-hidden="true"></span>
+                  <h3>.NET Management System &mdash; SQL Server Schema &amp; Query Runner</h3>
+                </div>
+                <div class="sql-preset-bar">
+                  <button type="button" class="sql-preset-btn active" data-sql="join">JOIN Users &amp; Roles</button>
+                  <button type="button" class="sql-preset-btn" data-sql="agg">GROUP BY Status KPI</button>
+                  <button type="button" class="sql-preset-btn" data-sql="param">Parameterized Filter</button>
+                </div>
+              </div>
+              <div class="sql-erd-strip" aria-label="Normalized Relational Schema">
+                <span class="erd-box"><strong>dbo.Roles</strong> (RoleId PK, Name)</span>
+                <span class="erd-rel">1 &mdash;&mdash; *</span>
+                <span class="erd-box"><strong>dbo.Users</strong> (UserId PK, RoleId FK, Email)</span>
+                <span class="erd-rel">1 &mdash;&mdash; *</span>
+                <span class="erd-box"><strong>dbo.Records</strong> (RecordId PK, OwnerId FK, Status, CreatedUtc)</span>
+              </div>
+              <div class="sql-body-grid">
+                <div class="sql-query-pane">
+                  <div class="code-inspector-bar">
+                    <span id="sqlQueryTitle">ReadOnlyQuery.sql</span>
+                    <span class="inspector-meta" id="sqlPlanMeta">Index Seek &middot; 1.2ms</span>
+                  </div>
+                  <pre><code id="sqlCodeDisplay"></code></pre>
+                </div>
+                <div class="sql-result-pane">
+                  <div class="sql-result-head">
+                    <span>Result Set</span>
+                    <span class="mono-tag" id="sqlRowCount">3 rows</span>
+                  </div>
+                  <div class="sql-table-wrap" id="sqlTableWrap"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANE 4: A* VS BFS PATHFINDING GRID (C++ PACMAN ROUTING) -->
+          <div class="wb-pane" data-wb-pane="path" hidden>
+            <div class="path-lab card-surface">
+              <div class="lab-panel-head ml-panel-head">
+                <div class="lab-panel-title">
+                  <span class="lab-dot" aria-hidden="true"></span>
+                  <h3>Ghost AI Pathfinding Visualizer (A* Heuristic vs. BFS)</h3>
+                </div>
+                <div class="ml-controls">
+                  <div class="ml-mode-switch" role="tablist" aria-label="Pathfinding Algorithm">
+                    <button type="button" class="path-algo-btn active" data-path-algo="astar">A* Search</button>
+                    <button type="button" class="path-algo-btn" data-path-algo="bfs">BFS Flood</button>
+                  </div>
+                  <button type="button" class="btn btn-primary btn-sm" id="runPathBtn"><i class="fas fa-play" aria-hidden="true"></i> Run</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="mazePathBtn">Random Maze</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="clearPathBtn">Clear Walls</button>
+                </div>
+              </div>
+              <div class="path-stage">
+                <div class="path-grid" id="pathGrid" aria-label="Interactive Maze Grid — click cells to toggle walls"></div>
+                <div class="path-stats-bar">
+                  <span><i class="fas fa-circle" style="color:#22c55e"></i> Start</span>
+                  <span><i class="fas fa-circle" style="color:#ef4444"></i> Target</span>
+                  <span><i class="fas fa-square" style="color:#38bdf8"></i> Shortest Path: <strong id="pathLenVal">--</strong></span>
+                  <span>Nodes Explored: <strong id="pathVisitedVal">--</strong></span>
+                  <span class="path-tip">Tap/drag cells to draw walls</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANE 5: COUPLED VS LAYERED CODE DIFF SLIDER -->
+          <div class="wb-pane" data-wb-pane="diff" hidden>
+            <div class="diff-lab card-surface">
+              <div class="lab-panel-head">
+                <div class="lab-panel-title">
+                  <span class="lab-dot" aria-hidden="true"></span>
+                  <h3>Code Craft Comparison &mdash; Drag to Inspect</h3>
+                </div>
+                <span class="mono-tag">Coupled Legacy vs. Layered .NET</span>
+              </div>
+
+              <div class="diff-stage" id="diffStage">
+                <div class="diff-pane diff-pane-after">
+                  <span class="diff-badge diff-badge-good"><i class="fas fa-check-circle" aria-hidden="true"></i> Jaami's Layered .NET</span>
+                  <pre><code>// Clean DI + Parameterized Repository + DTO Validation
 [Authorize(Roles = "Admin")]
 [HttpPost("records")]
 public async Task&lt;IActionResult&gt; Create(CreateRecordDto dto)
@@ -695,12 +971,11 @@ await conn.ExecuteAsync(
     "INSERT INTO Records(Title, OwnerId) VALUES (@Title, @OwnerId)",
     new { dto.Title, OwnerId = userId }
 );</code></pre>
-            </div>
+                </div>
 
-            <!-- OVERLAY: SPAGHETTI COUPLED CODE (CLIPPED BY SLIDER) -->
-            <div class="diff-pane diff-pane-before" id="diffBeforePane">
-              <span class="diff-badge diff-badge-bad"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> Coupled Legacy Code</span>
-              <pre><code>// Unvalidated input + raw SQL string concat in UI handler
+                <div class="diff-pane diff-pane-before" id="diffBeforePane">
+                  <span class="diff-badge diff-badge-bad"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> Coupled Legacy Code</span>
+                  <pre><code>// Unvalidated input + raw SQL string concat in UI handler
 protected void SubmitBtn_Click(object sender, EventArgs e)
 {
     var conn = new SqlConnection("Server=.;Trusted_Connection=True;");
@@ -713,11 +988,13 @@ protected void SubmitBtn_Click(object sender, EventArgs e)
 
     lblMsg.Text = "Saved!"; // UI, Auth &amp; DB tightly coupled
 }</code></pre>
-            </div>
+                </div>
 
-            <div class="diff-handle" id="diffHandle" role="slider" tabindex="0" aria-label="Compare legacy code versus clean layered .NET code" aria-valuemin="5" aria-valuemax="95" aria-valuenow="48">
-              <div class="diff-handle-line"></div>
-              <div class="diff-handle-knob"><i class="fas fa-arrows-left-right" aria-hidden="true"></i></div>
+                <div class="diff-handle" id="diffHandle" role="slider" tabindex="0" aria-label="Compare legacy code versus clean layered .NET code" aria-valuemin="5" aria-valuemax="95" aria-valuenow="48">
+                  <div class="diff-handle-line"></div>
+                  <div class="diff-handle-knob"><i class="fas fa-arrows-left-right" aria-hidden="true"></i></div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -883,11 +1160,60 @@ protected void SubmitBtn_Click(object sender, EventArgs e)
       </div>
     </section>
 
+    <!-- ENGINEERING NOTES (TECHNICAL MICRO-BLOG) -->
+    <section id="notes" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">07 / Engineering Notes</span>
+          <h2 class="section-title">Technical Write-Ups &amp; Architecture Briefs</h2>
+          <p class="section-subtitle">Concise engineering notes on .NET backend design, zero-dependency ML/NLP, and algorithmic game systems.</p>
+        </div>
+
+        <div class="notes-grid">
+          <article class="note-card card-surface">
+            <div class="note-meta">
+              <span class="mono-tag">.NET &amp; SQL</span>
+              <span class="note-read-time"><i class="far fa-clock" aria-hidden="true"></i> 3 min read</span>
+            </div>
+            <h3>Why Layered Repositories &amp; Parameterized SQL Matter in .NET</h3>
+            <p>How decoupling controllers, domain services, and SQL Server data access eliminates injection vectors and keeps business rules testable.</p>
+            <button type="button" class="text-link note-open-btn" data-note="dotnet-arch">
+              Read Article <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </button>
+          </article>
+
+          <article class="note-card card-surface">
+            <div class="note-meta">
+              <span class="mono-tag">AI / ML &amp; NLP</span>
+              <span class="note-read-time"><i class="far fa-clock" aria-hidden="true"></i> 4 min read</span>
+            </div>
+            <h3>Client-Side TF-IDF Retrieval &amp; Zero-Latency ML Inference</h3>
+            <p>Designing lightweight tokenization, weighted keyword scoring, and real-time OLS/K-Means inference directly in the browser without external API bottlenecks.</p>
+            <button type="button" class="text-link note-open-btn" data-note="client-ml">
+              Read Article <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </button>
+          </article>
+
+          <article class="note-card card-surface">
+            <div class="note-meta">
+              <span class="mono-tag">C++ &amp; Algorithms</span>
+              <span class="note-read-time"><i class="far fa-clock" aria-hidden="true"></i> 3 min read</span>
+            </div>
+            <h3>Deterministic Grid Collision &amp; A* Ghost Routing in C++</h3>
+            <p>Comparing Manhattan-heuristic A* against Breadth-First Search on 2D tile matrices for responsive arcade entity navigation.</p>
+            <button type="button" class="text-link note-open-btn" data-note="cpp-astar">
+              Read Article <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- ENDORSEMENT (SINGLE SPOTLIGHT LAYOUT) -->
-    <section id="endorsement" class="section reveal">
+    <section id="endorsement" class="section section-alt reveal">
       <div class="container">
         <div class="section-header section-header-center">
-          <span class="section-eyebrow">07 / Endorsement</span>
+          <span class="section-eyebrow">08 / Endorsement</span>
           <h2 class="section-title">Client Feedback</h2>
         </div>
 
@@ -914,10 +1240,10 @@ protected void SubmitBtn_Click(object sender, EventArgs e)
     </section>
 
     <!-- CONTACT -->
-    <section id="contact" class="section section-alt reveal">
+    <section id="contact" class="section reveal">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">08 / Contact</span>
+          <span class="section-eyebrow">09 / Contact</span>
           <h2 class="section-title">Start a Conversation</h2>
           <p class="section-subtitle">Available for software engineering internships, .NET collaborations, and technical discussions.</p>
         </div>
@@ -1052,9 +1378,14 @@ protected void SubmitBtn_Click(object sender, EventArgs e)
         <span class="section-eyebrow" id="drawerYear">Case Study</span>
         <h3 id="drawerTitle">Project Title</h3>
       </div>
-      <button type="button" class="icon-btn" id="closeCaseDrawer" aria-label="Close case study">
-        <i class="fas fa-times" aria-hidden="true"></i>
-      </button>
+      <div class="drawer-head-actions">
+        <button type="button" class="icon-btn" id="copyDeepLinkBtn" aria-label="Copy shareable link to this view" title="Copy Shareable Link">
+          <i class="fas fa-link" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="icon-btn" id="closeCaseDrawer" aria-label="Close panel">
+          <i class="fas fa-times" aria-hidden="true"></i>
+        </button>
+      </div>
     </div>
     <div class="case-drawer-body" id="drawerBody"></div>
   </aside>
@@ -1065,7 +1396,7 @@ protected void SubmitBtn_Click(object sender, EventArgs e)
       <div class="resume-dialog-header">
         <div>
           <h3 id="resumeModalTitle">Resume — Tashfique Mahbub Jaami</h3>
-          <p>BSc CSE &middot; .NET Developer</p>
+          <p>BSc CSE &middot; .NET &amp; AI/ML Developer</p>
         </div>
         <div class="resume-dialog-actions">
           <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
@@ -1121,9 +1452,9 @@ protected void SubmitBtn_Click(object sender, EventArgs e)
 
       <div class="ai-quick-prompts" aria-label="Suggested Questions">
         <button type="button" class="ai-prompt-chip" data-q="Why hire Jaami for a .NET role?">Why hire for .NET?</button>
+        <button type="button" class="ai-prompt-chip" data-q="Tell me about his AI and Machine Learning skills">AI &amp; ML skills</button>
         <button type="button" class="ai-prompt-chip" data-q="Summarize his projects and tech stack">Projects &amp; stack</button>
         <button type="button" class="ai-prompt-chip" data-q="What is his education and GPA?">Education &amp; GPA</button>
-        <button type="button" class="ai-prompt-chip" data-q="Tell me about his leadership and MUN roles">Leadership</button>
       </div>
 
       <form class="ai-input-bar" id="aiChatForm" autocomplete="off">
@@ -1140,6 +1471,7 @@ protected void SubmitBtn_Click(object sender, EventArgs e)
         <p class="ai-fit-intro">Paste a Job Description or load a sample role to run instant skill &amp; project alignment scoring.</p>
         <div class="ai-sample-row">
           <button type="button" class="ai-prompt-chip" data-sample="dotnet">Sample: .NET Intern JD</button>
+          <button type="button" class="ai-prompt-chip" data-sample="aiml">Sample: AI/ML Intern JD</button>
           <button type="button" class="ai-prompt-chip" data-sample="swe">Sample: Junior SWE JD</button>
         </div>
         <textarea id="jdInput" rows="4" placeholder="Paste job requirements (e.g. C#, .NET, SQL Server, OOP, Git, REST APIs, problem solving)..."></textarea>

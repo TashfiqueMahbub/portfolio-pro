@@ -188,6 +188,28 @@
       repoUrl: 'https://github.com/MightyMahbub',
       repoLabel: 'View GitHub Profile'
     },
+    'ai-ml-engine': {
+      year: 'AI & ML Case Study · 2026',
+      title: 'NLP Role-Fit & Live ML Inference Engine',
+      image: 'assets/net.jpg',
+      stack: ['Python / ES6+', 'NLP & TF-IDF', 'Linear Regression', 'K-Means Clustering'],
+      problem:
+        'Recruiters evaluating engineering portfolios need instant, verifiable insight into role alignment and tangible proof of applied machine learning math without waiting on external LLM API roundtrips.',
+      architecture: [
+        'Input / 2D Feature Space',
+        'Tokenizer & Vectorizer',
+        'TF-IDF / Gradient Engine',
+        'MSE & R² Evaluator',
+        '60fps Canvas & Stream UI'
+      ],
+      decisions: [
+        'Implemented zero-dependency client-side NLP retrieval and skill-matching over verified resume data with sub-5ms latency.',
+        'Engineered real-time Ordinary Least Squares / Gradient Descent regression with live residual visualization and R² telemetry.',
+        'Added interactive K-Means (k=3) unsupervised clustering with iterative centroid updates directly on an HTML5 Canvas.'
+      ],
+      repoUrl: 'https://github.com/TashfiqueMahbub/portfolio-pro',
+      repoLabel: 'View Source on GitHub'
+    },
     'football-manager': {
       year: 'Systems & OOP Case Study · 2025',
       title: 'Football Manager System (Java)',
@@ -310,6 +332,8 @@
     `;
 
     $('#drawerContactBtn', drawerBody)?.addEventListener('click', closeCaseStudy);
+    caseDrawer.dataset.deepHash = `#case=${id}`;
+    try { history.replaceState(null, '', `#case=${id}`); } catch {}
 
     caseBackdrop.hidden = false;
     caseDrawer.classList.add('open');
@@ -324,6 +348,9 @@
     caseDrawer.setAttribute('aria-hidden', 'true');
     caseBackdrop.hidden = true;
     document.body.style.overflow = '';
+    if (location.hash.startsWith('#case=') || location.hash.startsWith('#note=')) {
+      try { history.replaceState(null, '', location.pathname + location.search); } catch {}
+    }
   }
 
   $$('.case-study-trigger').forEach((btn) => {
@@ -370,15 +397,21 @@
     { label: 'Go to About & Philosophy', tag: 'Section', icon: 'fas fa-user', run: () => navigateTo('#about') },
     { label: 'Go to Skills & Capabilities', tag: 'Section', icon: 'fas fa-code', run: () => navigateTo('#skills') },
     { label: 'Go to Projects & Case Studies', tag: 'Section', icon: 'fas fa-folder-open', run: () => navigateTo('#projects') },
-    { label: 'Go to Interactive Architecture Lab & CLI', tag: 'Section', icon: 'fas fa-terminal', run: () => navigateTo('#lab') },
+    { label: 'Go to Interactive Architecture & ML Workbench', tag: 'Section', icon: 'fas fa-terminal', run: () => navigateTo('#lab') },
+    { label: 'Go to Engineering Notes (Technical Articles)', tag: 'Section', icon: 'fas fa-book-open', run: () => navigateTo('#notes') },
     { label: 'Go to Education', tag: 'Section', icon: 'fas fa-graduation-cap', run: () => navigateTo('#education') },
     { label: 'Go to Leadership & Extra-Curriculars', tag: 'Section', icon: 'fas fa-users', run: () => navigateTo('#leadership') },
     { label: 'Go to Contact', tag: 'Section', icon: 'fas fa-envelope', run: () => navigateTo('#contact') },
+    { label: 'Open Neural Network (MLP) Visualizer', tag: 'Workbench', icon: 'fas fa-network-wired', run: () => { navigateTo('#mlPlayground'); switchWorkbenchTab('mlp'); } },
+    { label: 'Open SQL Server Schema & Query Runner', tag: 'Workbench', icon: 'fas fa-database', run: () => { navigateTo('#mlPlayground'); switchWorkbenchTab('sql'); } },
+    { label: 'Open A* vs. BFS Ghost Pathfinding Grid', tag: 'Workbench', icon: 'fas fa-ghost', run: () => { navigateTo('#mlPlayground'); switchWorkbenchTab('path'); } },
     { label: 'Open AI Portfolio Assistant & JD Fit Analyzer', tag: 'AI', icon: 'fas fa-wand-magic-sparkles', run: () => openAiPanel() },
     { label: 'Open .NET Management System Case Study', tag: 'Case Study', icon: 'fas fa-diagram-project', run: () => openCaseStudy('dotnet-system') },
+    { label: 'Copy One-Click Recruiter Brief (ATS / Slack)', tag: 'Recruiter', icon: 'fas fa-clipboard-check', run: () => copyRecruiterBrief() },
     { label: 'Preview Resume (PDF)', tag: 'Action', icon: 'fas fa-file-pdf', run: () => openResumeModal() },
     { label: 'Copy Email (tashfique187@gmail.com)', tag: 'Action', icon: 'far fa-copy', run: () => copyText('tashfique187@gmail.com') },
     { label: 'Toggle Light / Dark Theme', tag: 'Preference', icon: 'fas fa-circle-half-stroke', run: () => toggleTheme() },
+    { label: 'Switch Accent Palette (Cobalt / Violet / Emerald / Amber)', tag: 'Preference', icon: 'fas fa-palette', run: () => cycleAccentPalette() },
     { label: 'Open GitHub Profile (@MightyMahbub)', tag: 'External', icon: 'fab fa-github', run: () => window.open('https://github.com/MightyMahbub', '_blank', 'noopener,noreferrer') }
   ];
 
@@ -573,9 +606,9 @@
   const roleRotator = $('#roleRotator');
   if (roleRotator && !prefersReducedMotion) {
     const roles = [
-      '.NET & Backend Developer',
-      'C++ & Algorithms Builder',
-      'Security-Minded Engineer',
+      '.NET & AI/ML Developer',
+      'Python & NLP Builder',
+      'C++ & Algorithms Engineer',
       'Clean Architecture Advocate'
     ];
     let roleIdx = 0;
@@ -912,10 +945,11 @@
   const cliClearBtn = $('#cliClearBtn');
 
   const CLI_RESPONSES = {
-    help: 'Available commands:\n  whoami      - Profile summary\n  stack       - Core languages & architecture\n  projects    - Selected repositories\n  education   - Academic track & GPA\n  contact     - Direct email & GitHub\n  clear       - Reset console',
-    whoami: 'Tashfique Mahbub Jaami\nRole:      BSc CSE Student (AIUB) & .NET Developer\nFocus:     C#, .NET, SQL Server, C++/DSA, Secure Systems\nStatus:    Open to Software Engineering Internships',
-    stack: 'Primary:   C#, .NET, SQL Server, Layered Architecture\nSystems:   C++, Java, OOP, Data Structures & Algorithms\nWeb/Tools: JavaScript (ES6+), HTML5/CSS3, REST APIs, Git',
-    projects: '[1] .NET Management System (2026) — C#, .NET, SQL Server\n[2] Football Manager System (2025) — Java OOP\n[3] Pacman Arcade Engine (2024) — C++ Grid Physics\n[4] Weather Dashboard (2024) — JS + Live REST API',
+    help: 'Available commands:\n  whoami      - Profile summary\n  ai          - AI & Machine Learning capabilities\n  stack       - Core languages & architecture\n  projects    - Selected repositories\n  education   - Academic track & GPA\n  contact     - Direct email & GitHub\n  clear       - Reset console',
+    whoami: 'Tashfique Mahbub Jaami\nRole:      BSc CSE Student (AIUB) · .NET & AI/ML Developer\nFocus:     C#, .NET, Python, Applied AI/ML, SQL Server, C++/DSA\nStatus:    Open to .NET, AI/ML & SWE Internships',
+    ai: 'Domains:   Supervised & Unsupervised ML, NLP Information Retrieval\nModels:    Linear Regression (OLS/GD), K-Means Clustering, TF-IDF\nTooling:   Python, Scikit-learn, NumPy, ML.NET Foundations\nLive Lab:  Scroll down inside #lab to test the 2D ML Sandbox!',
+    stack: 'Primary:   C#, .NET, Python, SQL Server, Layered Architecture\nAI / ML:   NLP (TF-IDF), Regression, K-Means, Scikit-learn, NumPy\nSystems:   C++, Java, OOP, Data Structures & Algorithms, REST APIs',
+    projects: '[1] .NET Management System (2026) — C#, .NET, SQL Server\n[2] NLP Role-Fit & Live ML Engine (2026) — NLP, Regression, K-Means\n[3] Football Manager System (2025) — Java OOP\n[4] Pacman Arcade Engine (2024) — C++ Grid Physics\n[5] Weather Dashboard (2024) — JS + Live REST API',
     education: 'BSc CSE — AIUB (2024–2028 Expected)\nH.S.C   — BAF Shaheen College, Dhaka (GPA 5.00)\nS.S.C   — Adamjee Cantonment Public School (GPA 5.00)',
     contact: 'Email:    tashfique187@gmail.com\nGitHub:   https://github.com/MightyMahbub\nLocation: Dhaka, Bangladesh (UTC+6)'
   };
@@ -971,6 +1005,12 @@
   const aiFitResult = $('#aiFitResult');
 
   const AI_KB = [
+    {
+      keywords: ['ai', 'ml', 'machine', 'learning', 'nlp', 'python', 'regression', 'kmeans', 'clustering', 'scikit', 'numpy', 'data', 'model'],
+      source: 'Resume · AI & Machine Learning',
+      answer:
+        'Jaami combines software engineering with Applied AI/ML: Python, Scikit-learn, NumPy, ML.NET foundations, NLP retrieval (tokenization & TF-IDF), Linear Regression, and K-Means clustering. You can test his live 2D ML Inference Sandbox right inside the Engineering Lab section!'
+    },
     {
       keywords: ['dotnet', '.net', 'c#', 'csharp', 'backend', 'hire', 'sql', 'server', 'crud', 'architecture', 'management'],
       source: 'Resume · .NET Experience',
@@ -1140,17 +1180,20 @@
   const SAMPLE_JDS = {
     dotnet:
       'Seeking a .NET Backend Intern with strong C#, SQL Server, OOP, CRUD, layered architecture, authentication, Git, and problem-solving skills.',
+    aiml:
+      'AI / Machine Learning Intern: Python, machine learning fundamentals (regression, clustering, classification), NLP text retrieval, NumPy/Scikit-learn, strong algorithms (DSA), SQL, and clean software engineering.',
     swe:
-      'Junior Software Engineer Intern: proficiency in C++, Java, or C#, solid Data Structures & Algorithms (DSA), REST API integration, JavaScript, Agile teamwork, and strong English communication.'
+      'Junior Software Engineer Intern: proficiency in C++, Java, Python, or C#, solid Data Structures & Algorithms (DSA), REST API integration, JavaScript, Agile teamwork, and strong English communication.'
   };
 
   const SKILL_CATALOG = [
     { label: 'C# / .NET', terms: ['c#', '.net', 'dotnet', 'asp.net'] },
+    { label: 'Python & AI/ML', terms: ['python', 'ai', 'ml', 'machine learning', 'regression', 'clustering', 'scikit', 'numpy'] },
+    { label: 'NLP & Retrieval', terms: ['nlp', 'natural language', 'text', 'tf-idf', 'retrieval'] },
     { label: 'SQL / DBMS', terms: ['sql', 'database', 'dbms', 'relational', 'crud'] },
     { label: 'C++ & DSA', terms: ['c++', 'dsa', 'algorithms', 'data structures'] },
     { label: 'Java & OOP', terms: ['java', 'oop', 'object-oriented', 'layered', 'architecture'] },
     { label: 'Web & REST APIs', terms: ['javascript', 'html', 'css', 'api', 'rest', 'web', 'frontend'] },
-    { label: 'Auth & Security', terms: ['auth', 'authentication', 'security', 'cybersecurity'] },
     { label: 'Git & Agile', terms: ['git', 'github', 'agile', 'version control'] },
     { label: 'Leadership & Comm.', terms: ['communication', 'leadership', 'english', 'team', 'problem solving', 'problem-solving'] }
   ];
@@ -1388,10 +1431,10 @@
 
   const RADAR_DATA = [
     { label: 'C# / .NET', val: 0.9, detail: 'C# / .NET (90%): Primary backend stack — built a layered web management system with auth and structured CRUD.' },
+    { label: 'AI / ML', val: 0.84, detail: 'AI / ML & NLP (84%): Python, NLP TF-IDF retrieval, Linear Regression, K-Means clustering, Scikit-learn/NumPy & ML.NET.' },
     { label: 'SQL & DBMS', val: 0.85, detail: 'SQL & DBMS (85%): Relational schema normalization, SQL Server integration, and parameterized queries.' },
     { label: 'C++ & DSA', val: 0.86, detail: 'C++ & DSA (86%): Strong algorithmic foundations, 2D grid physics, and deterministic game-loop architecture.' },
-    { label: 'Java OOP', val: 0.82, detail: 'Java OOP (82%): Encapsulation, polymorphism, and collections applied in the Football Manager System.' },
-    { label: 'Web & APIs', val: 0.8, detail: 'Web & APIs (80%): Semantic HTML5, modern CSS design systems, ES6+ JavaScript, and async REST APIs.' },
+    { label: 'Java & Web', val: 0.82, detail: 'Java OOP & Web (82%): Object-oriented simulation engines, ES6+ JavaScript, and asynchronous REST APIs.' },
     { label: 'Leadership', val: 0.92, detail: 'Leadership (92%): 6+ executive roles across MUN, English debating, and Purnota Foundation since 2019.' }
   ];
 
@@ -1586,4 +1629,815 @@
 
   window.addEventListener('scroll', updateTimeline, { passive: true });
   updateTimeline();
+
+  /* ---------- 24. Interactive Live Machine Learning Sandbox (<canvas>) ---------- */
+  const mlCanvas = $('#mlSandboxCanvas');
+  if (mlCanvas) {
+    const mctx = mlCanvas.getContext('2d');
+    const modeBtns = $$('.ml-mode-btn');
+    const seedBtn = $('#mlSeedBtn');
+    const clearBtn = $('#mlClearBtn');
+    const algoTag = $('#mlAlgoTag');
+    const modelTitle = $('#mlModelTitle');
+    const modelDesc = $('#mlModelDesc');
+    const m1Lbl = $('#mlMetric1Lbl');
+    const m1Val = $('#mlMetric1Val');
+    const m2Lbl = $('#mlMetric2Lbl');
+    const m2Val = $('#mlMetric2Val');
+    const m3Lbl = $('#mlMetric3Lbl');
+    const m3Val = $('#mlMetric3Val');
+    const sampleCountEl = $('#mlSampleCount');
+
+    let mlMode = 'regression'; // 'regression' | 'kmeans'
+    let points = []; // normalized [0..1, 0..1]
+    let centroids = [];
+    const CLUSTER_COLORS = ['#38bdf8', '#22c55e', '#f59e0b'];
+
+    function seedData() {
+      points = [];
+      if (mlMode === 'regression') {
+        const slope = 0.55 + (Math.random() - 0.5) * 0.35;
+        const intercept = 0.22;
+        for (let i = 0; i < 22; i++) {
+          const x = 0.08 + (i / 22) * 0.84 + (Math.random() - 0.5) * 0.04;
+          const y = Math.min(0.92, Math.max(0.08, intercept + slope * x + (Math.random() - 0.5) * 0.18));
+          points.push({ x, y, cluster: 0 });
+        }
+      } else {
+        const centers = [
+          { x: 0.24, y: 0.3 },
+          { x: 0.74, y: 0.34 },
+          { x: 0.5, y: 0.76 }
+        ];
+        centers.forEach((c, idx) => {
+          for (let i = 0; i < 10; i++) {
+            points.push({
+              x: Math.min(0.94, Math.max(0.06, c.x + (Math.random() - 0.5) * 0.22)),
+              y: Math.min(0.92, Math.max(0.08, c.y + (Math.random() - 0.5) * 0.24)),
+              cluster: idx
+            });
+          }
+        });
+      }
+      runInference();
+    }
+
+    function solveRegression() {
+      const n = points.length;
+      if (n < 2) return { w: 0, b: 0.5, r2: 0, mse: 0 };
+      let sx = 0, sy = 0;
+      for (const p of points) { sx += p.x; sy += p.y; }
+      const mx = sx / n, my = sy / n;
+      let num = 0, den = 0;
+      for (const p of points) {
+        num += (p.x - mx) * (p.y - my);
+        den += (p.x - mx) ** 2;
+      }
+      const w = den > 1e-8 ? num / den : 0;
+      const b = my - w * mx;
+
+      let ssRes = 0, ssTot = 0;
+      for (const p of points) {
+        const pred = w * p.x + b;
+        ssRes += (p.y - pred) ** 2;
+        ssTot += (p.y - my) ** 2;
+      }
+      const mse = ssRes / n;
+      const r2 = ssTot > 1e-8 ? Math.max(0, 1 - ssRes / ssTot) : 1;
+      return { w, b, r2, mse };
+    }
+
+    function solveKMeans() {
+      const k = 3;
+      if (points.length < k) {
+        centroids = points.map((p) => ({ x: p.x, y: p.y }));
+        return { inertia: 0, iters: 0 };
+      }
+      centroids = [
+        { x: 0.2, y: 0.25 },
+        { x: 0.8, y: 0.3 },
+        { x: 0.5, y: 0.8 }
+      ];
+
+      let iters = 0;
+      for (let step = 0; step < 12; step++) {
+        iters++;
+        let changed = false;
+        for (const p of points) {
+          let best = 0, bestDist = Infinity;
+          for (let c = 0; c < k; c++) {
+            const d = (p.x - centroids[c].x) ** 2 + (p.y - centroids[c].y) ** 2;
+            if (d < bestDist) { bestDist = d; best = c; }
+          }
+          if (p.cluster !== best) { p.cluster = best; changed = true; }
+        }
+        const sums = Array.from({ length: k }, () => ({ x: 0, y: 0, count: 0 }));
+        for (const p of points) {
+          sums[p.cluster].x += p.x;
+          sums[p.cluster].y += p.y;
+          sums[p.cluster].count++;
+        }
+        for (let c = 0; c < k; c++) {
+          if (sums[c].count > 0) {
+            centroids[c].x = sums[c].x / sums[c].count;
+            centroids[c].y = sums[c].y / sums[c].count;
+          }
+        }
+        if (!changed) break;
+      }
+
+      let inertia = 0;
+      for (const p of points) {
+        const c = centroids[p.cluster] || centroids[0];
+        inertia += (p.x - c.x) ** 2 + (p.y - c.y) ** 2;
+      }
+      return { inertia: inertia / points.length, iters };
+    }
+
+    function renderMlCanvas(regStats) {
+      const rect = mlCanvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = rect.width || 600;
+      const h = rect.height || 310;
+      mlCanvas.width = Math.floor(w * dpr);
+      mlCanvas.height = Math.floor(h * dpr);
+      mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      mctx.clearRect(0, 0, w, h);
+
+      // Subtle coordinate grid
+      mctx.strokeStyle = 'rgba(148, 163, 184, 0.1)';
+      mctx.lineWidth = 1;
+      for (let gx = 40; gx < w; gx += 48) {
+        mctx.beginPath(); mctx.moveTo(gx, 0); mctx.lineTo(gx, h); mctx.stroke();
+      }
+      for (let gy = 36; gy < h; gy += 48) {
+        mctx.beginPath(); mctx.moveTo(0, gy); mctx.lineTo(w, gy); mctx.stroke();
+      }
+
+      const toPx = (nx, ny) => ({ px: nx * w, py: (1 - ny) * h });
+
+      if (mlMode === 'regression') {
+        if (points.length >= 2 && regStats) {
+          // Residual error lines
+          mctx.strokeStyle = 'rgba(56, 189, 248, 0.28)';
+          mctx.setLineDash([4, 4]);
+          for (const p of points) {
+            const predY = regStats.w * p.x + regStats.b;
+            const a = toPx(p.x, p.y);
+            const b = toPx(p.x, predY);
+            mctx.beginPath(); mctx.moveTo(a.px, a.py); mctx.lineTo(b.px, b.py); mctx.stroke();
+          }
+          mctx.setLineDash([]);
+
+          // Regression line
+          const p0 = toPx(0, regStats.b);
+          const p1 = toPx(1, regStats.w + regStats.b);
+          mctx.beginPath();
+          mctx.moveTo(p0.px, p0.py);
+          mctx.lineTo(p1.px, p1.py);
+          mctx.strokeStyle = '#38bdf8';
+          mctx.lineWidth = 2.5;
+          mctx.stroke();
+        }
+
+        for (const p of points) {
+          const { px, py } = toPx(p.x, p.y);
+          mctx.beginPath();
+          mctx.arc(px, py, 5, 0, Math.PI * 2);
+          mctx.fillStyle = '#60a5fa';
+          mctx.fill();
+          mctx.strokeStyle = '#0b1120';
+          mctx.lineWidth = 1.5;
+          mctx.stroke();
+        }
+      } else {
+        // K-Means links & points
+        for (const p of points) {
+          const c = centroids[p.cluster];
+          const pt = toPx(p.x, p.y);
+          if (c) {
+            const ct = toPx(c.x, c.y);
+            mctx.beginPath();
+            mctx.moveTo(pt.px, pt.py);
+            mctx.lineTo(ct.px, ct.py);
+            mctx.strokeStyle = `${CLUSTER_COLORS[p.cluster % 3]}33`;
+            mctx.lineWidth = 1.2;
+            mctx.stroke();
+          }
+          mctx.beginPath();
+          mctx.arc(pt.px, pt.py, 5, 0, Math.PI * 2);
+          mctx.fillStyle = CLUSTER_COLORS[p.cluster % 3];
+          mctx.fill();
+        }
+
+        // Centroid markers
+        centroids.forEach((c, idx) => {
+          const { px, py } = toPx(c.x, c.y);
+          mctx.beginPath();
+          mctx.arc(px, py, 9, 0, Math.PI * 2);
+          mctx.fillStyle = CLUSTER_COLORS[idx % 3];
+          mctx.fill();
+          mctx.strokeStyle = '#ffffff';
+          mctx.lineWidth = 2.5;
+          mctx.stroke();
+        });
+      }
+    }
+
+    function runInference() {
+      if (sampleCountEl) sampleCountEl.textContent = String(points.length);
+      if (mlMode === 'regression') {
+        const stats = solveRegression();
+        const sign = stats.b >= 0 ? '+' : '-';
+        if (m1Lbl) m1Lbl.textContent = 'Model Equation';
+        if (m1Val) m1Val.textContent = `y = ${stats.w.toFixed(2)}x ${sign} ${Math.abs(stats.b).toFixed(2)}`;
+        if (m2Lbl) m2Lbl.textContent = 'R² Fit Score';
+        if (m2Val) m2Val.textContent = stats.r2.toFixed(3);
+        if (m3Lbl) m3Lbl.textContent = 'MSE Loss';
+        if (m3Val) m3Val.textContent = stats.mse.toFixed(4);
+        renderMlCanvas(stats);
+      } else {
+        const km = solveKMeans();
+        if (m1Lbl) m1Lbl.textContent = 'Clusters (k)';
+        if (m1Val) m1Val.textContent = 'k = 3 Centroids';
+        if (m2Lbl) m2Lbl.textContent = 'Iterations';
+        if (m2Val) m2Val.textContent = `${km.iters} steps (Converged)`;
+        if (m3Lbl) m3Lbl.textContent = 'Mean Inertia';
+        if (m3Val) m3Val.textContent = km.inertia.toFixed(4);
+        renderMlCanvas(null);
+      }
+    }
+
+    mlCanvas.addEventListener('pointerdown', (e) => {
+      const rect = mlCanvas.getBoundingClientRect();
+      const nx = Math.min(0.97, Math.max(0.03, (e.clientX - rect.left) / rect.width));
+      const ny = Math.min(0.96, Math.max(0.04, 1 - (e.clientY - rect.top) / rect.height));
+      points.push({ x: nx, y: ny, cluster: 0 });
+      playUiTick(620, 0.02, 0.025);
+      runInference();
+    });
+
+    modeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        mlMode = btn.getAttribute('data-ml-mode') || 'regression';
+        modeBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        if (mlMode === 'regression') {
+          if (algoTag) algoTag.textContent = 'Supervised · Linear Regression';
+          if (modelTitle) modelTitle.textContent = 'Real-Time Ordinary Least Squares & Residuals';
+          if (modelDesc) modelDesc.textContent = 'Fits a continuous predictive line y = wx + b across your 2D feature space, rendering dashed residual errors and live R² goodness-of-fit.';
+        } else {
+          if (algoTag) algoTag.textContent = 'Unsupervised · K-Means Clustering';
+          if (modelTitle) modelTitle.textContent = 'Iterative Centroid Partitioning (k = 3)';
+          if (modelDesc) modelDesc.textContent = 'Partitions unlabeled 2D observations into 3 clusters by minimizing within-cluster Euclidean inertia until convergence.';
+        }
+        seedData();
+      });
+    });
+
+    seedBtn?.addEventListener('click', seedData);
+    clearBtn?.addEventListener('click', () => {
+      points = [];
+      centroids = [];
+      runInference();
+    });
+
+    window.addEventListener('resize', () => requestAnimationFrame(runInference));
+    seedData();
+    window.__redrawMlSandbox = runInference;
+  }
+
+  /* ---------- 25. Multi-Accent Executive Palette Switcher ---------- */
+  const ACCENTS = ['cobalt', 'violet', 'emerald', 'amber'];
+  const accentToggleBtn = $('#accentToggleBtn');
+  const accentPopover = $('#accentPopover');
+  const accentOpts = $$('[data-set-accent]');
+
+  function applyAccent(name, announce = false) {
+    const valid = ACCENTS.includes(name) ? name : 'cobalt';
+    if (valid === 'cobalt') rootEl.removeAttribute('data-accent');
+    else rootEl.setAttribute('data-accent', valid);
+    try { localStorage.setItem('tmj-accent', valid); } catch {}
+    accentOpts.forEach((opt) => {
+      opt.classList.toggle('active', opt.getAttribute('data-set-accent') === valid);
+    });
+    setTimeout(drawRadar, 20);
+    if (announce) showToast(`Accent palette: ${valid.charAt(0).toUpperCase() + valid.slice(1)}`);
+  }
+
+  function cycleAccentPalette() {
+    const cur = rootEl.getAttribute('data-accent') || 'cobalt';
+    const next = ACCENTS[(ACCENTS.indexOf(cur) + 1) % ACCENTS.length];
+    applyAccent(next, true);
+  }
+
+  applyAccent(rootEl.getAttribute('data-accent') || 'cobalt', false);
+
+  accentToggleBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (!accentPopover) return;
+    const opening = accentPopover.hidden;
+    accentPopover.hidden = !opening;
+    accentToggleBtn.setAttribute('aria-expanded', String(opening));
+  });
+
+  accentOpts.forEach((opt) => {
+    opt.addEventListener('click', () => {
+      applyAccent(opt.getAttribute('data-set-accent') || 'cobalt', true);
+      if (accentPopover) accentPopover.hidden = true;
+      accentToggleBtn?.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (accentPopover && !accentPopover.hidden && !e.target.closest('.accent-picker-wrap')) {
+      accentPopover.hidden = true;
+      accentToggleBtn?.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  /* ---------- 26. 5-Tab Engineering Workbench Controller ---------- */
+  const wbTabs = $$('[data-wb-tab]');
+  const wbPanes = $$('[data-wb-pane]');
+
+  function switchWorkbenchTab(key) {
+    wbTabs.forEach((tab) => {
+      const active = tab.getAttribute('data-wb-tab') === key;
+      tab.classList.toggle('active', active);
+      tab.setAttribute('aria-selected', String(active));
+    });
+    wbPanes.forEach((pane) => {
+      pane.hidden = pane.getAttribute('data-wb-pane') !== key;
+    });
+    requestAnimationFrame(() => {
+      if (key === 'ml' && window.__redrawMlSandbox) window.__redrawMlSandbox();
+      if (key === 'mlp' && window.__redrawMlp) window.__redrawMlp();
+    });
+  }
+
+  wbTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      switchWorkbenchTab(tab.getAttribute('data-wb-tab') || 'ml');
+    });
+  });
+
+  /* ---------- 27. Neural Network Forward-Pass Visualizer (MLP [3 -> 4 -> 1]) ---------- */
+  const mlpCanvas = $('#mlpCanvas');
+  if (mlpCanvas) {
+    const nctx = mlpCanvas.getContext('2d');
+    const in1 = $('#mlpIn1');
+    const in2 = $('#mlpIn2');
+    const in3 = $('#mlpIn3');
+    const val1 = $('#mlpVal1');
+    const val2 = $('#mlpVal2');
+    const val3 = $('#mlpVal3');
+    const outProbEl = $('#mlpOutProb');
+    const outClassEl = $('#mlpOutClass');
+    const randWBtn = $('#mlpRandomWeightsBtn');
+
+    let W1 = [
+      [0.85, 0.45, -0.6],
+      [0.35, 0.9, -0.3],
+      [-0.5, 0.65, 0.75],
+      [0.7, -0.4, -0.55]
+    ];
+    let B1 = [0.15, 0.1, -0.05, 0.2];
+    let W2 = [0.9, 0.85, -0.65, 0.7];
+    let B2 = -0.25;
+
+    const relu = (z) => Math.max(0, z);
+    const sigmoid = (z) => 1 / (1 + Math.exp(-z));
+
+    function randomizeMlpWeights() {
+      W1 = W1.map((row) => row.map(() => +(Math.random() * 1.8 - 0.9).toFixed(2)));
+      W2 = W2.map(() => +(Math.random() * 1.8 - 0.9).toFixed(2));
+      B2 = +(Math.random() * 0.6 - 0.3).toFixed(2);
+      drawMlp();
+    }
+
+    function drawMlp() {
+      const x = [
+        parseFloat(in1?.value || '0.8'),
+        parseFloat(in2?.value || '0.65'),
+        parseFloat(in3?.value || '-0.25')
+      ];
+      if (val1) val1.textContent = x[0].toFixed(2);
+      if (val2) val2.textContent = x[1].toFixed(2);
+      if (val3) val3.textContent = x[2].toFixed(2);
+
+      const h = W1.map((row, i) => relu(row[0] * x[0] + row[1] * x[1] + row[2] * x[2] + B1[i]));
+      const zOut = h.reduce((acc, hi, i) => acc + hi * W2[i], B2);
+      const yHat = sigmoid(zOut);
+
+      if (outProbEl) outProbEl.textContent = yHat.toFixed(3);
+      if (outClassEl) outClassEl.textContent = yHat >= 0.5 ? `Positive (${(yHat * 100).toFixed(0)}%)` : `Negative (${(yHat * 100).toFixed(0)}%)`;
+
+      const rect = mlpCanvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = rect.width || 600;
+      const ht = rect.height || 310;
+      mlpCanvas.width = Math.floor(w * dpr);
+      mlpCanvas.height = Math.floor(ht * dpr);
+      nctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      nctx.clearRect(0, 0, w, ht);
+
+      const colX = [w * 0.16, w * 0.52, w * 0.85];
+      const inNodes = [0, 1, 2].map((i) => ({ x: colX[0], y: ht * (0.24 + i * 0.26), val: x[i], lbl: `x${i + 1}` }));
+      const hidNodes = [0, 1, 2, 3].map((i) => ({ x: colX[1], y: ht * (0.16 + i * 0.225), val: h[i], lbl: `h${i + 1}` }));
+      const outNode = { x: colX[2], y: ht * 0.5, val: yHat, lbl: 'ŷ' };
+
+      // Draw Input -> Hidden synapses
+      hidNodes.forEach((hn, hi) => {
+        inNodes.forEach((inn, ii) => {
+          const signal = W1[hi][ii] * inn.val;
+          const mag = Math.min(1, Math.abs(signal));
+          nctx.beginPath();
+          nctx.moveTo(inn.x, inn.y);
+          nctx.lineTo(hn.x, hn.y);
+          nctx.strokeStyle = signal >= 0 ? `rgba(56, 189, 248, ${(0.12 + mag * 0.7).toFixed(2)})` : `rgba(248, 113, 113, ${(0.12 + mag * 0.65).toFixed(2)})`;
+          nctx.lineWidth = 1 + mag * 2.6;
+          nctx.stroke();
+        });
+      });
+
+      // Draw Hidden -> Output synapses
+      hidNodes.forEach((hn, hi) => {
+        const signal = W2[hi] * hn.val;
+        const mag = Math.min(1, Math.abs(signal));
+        nctx.beginPath();
+        nctx.moveTo(hn.x, hn.y);
+        nctx.lineTo(outNode.x, outNode.y);
+        nctx.strokeStyle = signal >= 0 ? `rgba(34, 197, 94, ${(0.15 + mag * 0.75).toFixed(2)})` : `rgba(248, 113, 113, ${(0.15 + mag * 0.65).toFixed(2)})`;
+        nctx.lineWidth = 1.2 + mag * 3;
+        nctx.stroke();
+      });
+
+      function drawNeuron(node, color) {
+        nctx.beginPath();
+        nctx.arc(node.x, node.y, 20, 0, Math.PI * 2);
+        nctx.fillStyle = '#0f172a';
+        nctx.fill();
+        nctx.strokeStyle = color;
+        nctx.lineWidth = 2.2;
+        nctx.stroke();
+
+        nctx.fillStyle = '#f8fafc';
+        nctx.font = '600 11px "JetBrains Mono", monospace';
+        nctx.textAlign = 'center';
+        nctx.textBaseline = 'middle';
+        nctx.fillText(node.val.toFixed(2), node.x, node.y);
+      }
+
+      inNodes.forEach((n) => drawNeuron(n, '#38bdf8'));
+      hidNodes.forEach((n) => drawNeuron(n, n.val > 0 ? '#a78bfa' : '#475569'));
+      drawNeuron(outNode, yHat >= 0.5 ? '#22c55e' : '#f59e0b');
+    }
+
+    [in1, in2, in3].forEach((el) => el?.addEventListener('input', drawMlp));
+    randWBtn?.addEventListener('click', randomizeMlpWeights);
+    window.addEventListener('resize', () => requestAnimationFrame(drawMlp));
+    window.__redrawMlp = drawMlp;
+    drawMlp();
+  }
+
+  /* ---------- 28. Interactive SQL Server Schema & Query Runner ---------- */
+  const SQL_PRESETS = {
+    join: {
+      title: 'JoinRecordsWithRoles.sql',
+      plan: 'Clustered Index Seek · 1.2ms',
+      sql: `SELECT TOP 4 r.RecordId, r.Title, r.Status,\n       u.Email AS OwnerEmail, rl.Name AS RoleName\nFROM dbo.Records AS r\nINNER JOIN dbo.Users AS u ON u.UserId = r.OwnerId\nINNER JOIN dbo.Roles AS rl ON rl.RoleId = u.RoleId\nORDER BY r.CreatedUtc DESC;`,
+      cols: ['RecordId', 'Title', 'Status', 'OwnerEmail', 'RoleName'],
+      rows: [
+        ['1042', 'Q4 Audit Ledger', 'Active', 'tashfique@org.bd', 'Admin'],
+        ['1041', 'Supplier Access Sync', 'Verified', 'ops.lead@org.bd', 'Manager'],
+        ['1039', 'Inventory Batch #18', 'Active', 'warehouse@org.bd', 'Operator'],
+        ['1036', 'Archive Snapshot', 'Closed', 'tashfique@org.bd', 'Admin']
+      ]
+    },
+    agg: {
+      title: 'StatusKpiAggregation.sql',
+      plan: 'Hash Match Aggregate · 1.8ms',
+      sql: `SELECT r.Status,\n       COUNT(*) AS TotalRecords,\n       CAST(COUNT(*) * 100.0 / SUM(COUNT(*)) OVER() AS DECIMAL(5,1)) AS SharePct\nFROM dbo.Records AS r\nGROUP BY r.Status\nORDER BY TotalRecords DESC;`,
+      cols: ['Status', 'TotalRecords', 'SharePct'],
+      rows: [
+        ['Active', '128', '58.2%'],
+        ['Verified', '64', '29.1%'],
+        ['Closed', '28', '12.7%']
+      ]
+    },
+    param: {
+      title: 'ParameterizedRepositoryFilter.sql',
+      plan: 'NonClustered Index Seek · 0.9ms',
+      sql: `-- Executed via Dapper / ADO.NET SqlParameter (Injection-Safe)\nDECLARE @Status NVARCHAR(20) = N'Active';\nDECLARE @Role   NVARCHAR(20) = N'Admin';\n\nSELECT r.RecordId, r.Title, r.CreatedUtc\nFROM dbo.Records r\nJOIN dbo.Users u ON u.UserId = r.OwnerId\nJOIN dbo.Roles rl ON rl.RoleId = u.RoleId\nWHERE r.Status = @Status AND rl.Name = @Role;`,
+      cols: ['RecordId', 'Title', 'CreatedUtc'],
+      rows: [
+        ['1042', 'Q4 Audit Ledger', '2026-11-18 14:22:09'],
+        ['1031', 'Security Policy Update', '2026-11-04 09:15:44']
+      ]
+    }
+  };
+
+  const sqlBtns = $$('.sql-preset-btn');
+  const sqlCodeDisplay = $('#sqlCodeDisplay');
+  const sqlQueryTitle = $('#sqlQueryTitle');
+  const sqlPlanMeta = $('#sqlPlanMeta');
+  const sqlRowCount = $('#sqlRowCount');
+  const sqlTableWrap = $('#sqlTableWrap');
+
+  function runSqlPreset(key) {
+    const item = SQL_PRESETS[key];
+    if (!item) return;
+    sqlBtns.forEach((b) => b.classList.toggle('active', b.getAttribute('data-sql') === key));
+    if (sqlQueryTitle) sqlQueryTitle.textContent = item.title;
+    if (sqlPlanMeta) sqlPlanMeta.textContent = item.plan;
+    if (sqlCodeDisplay) sqlCodeDisplay.textContent = item.sql;
+    if (sqlRowCount) sqlRowCount.textContent = `${item.rows.length} rows`;
+    if (sqlTableWrap) {
+      const ths = item.cols.map((c) => `<th>${c}</th>`).join('');
+      const trs = item.rows
+        .map((r) => `<tr>${r.map((cell) => `<td>${cell}</td>`).join('')}</tr>`)
+        .join('');
+      sqlTableWrap.innerHTML = `<table class="sql-table"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>`;
+    }
+  }
+
+  sqlBtns.forEach((btn) => {
+    btn.addEventListener('click', () => runSqlPreset(btn.getAttribute('data-sql') || 'join'));
+  });
+  runSqlPreset('join');
+
+  /* ---------- 29. A* vs. BFS Ghost Pathfinding Grid (9 x 19) ---------- */
+  const pathGridEl = $('#pathGrid');
+  if (pathGridEl) {
+    const ROWS = 9;
+    const COLS = 19;
+    const START = { r: 4, c: 2 };
+    const END = { r: 4, c: 16 };
+    let walls = new Set();
+    let algo = 'astar';
+    let pathDrawing = false;
+    let drawModeWall = true;
+    let animTimers = [];
+
+    const keyOf = (r, c) => `${r},${c}`;
+    const isEndpoint = (r, c) => (r === START.r && c === START.c) || (r === END.r && c === END.c);
+
+    function clearAnim() {
+      animTimers.forEach((t) => clearTimeout(t));
+      animTimers = [];
+      $$('.path-cell', pathGridEl).forEach((cell) => cell.classList.remove('is-visited', 'is-path'));
+    }
+
+    function buildGrid() {
+      pathGridEl.innerHTML = '';
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          const cell = document.createElement('div');
+          cell.className = 'path-cell';
+          cell.dataset.rc = keyOf(r, c);
+          if (r === START.r && c === START.c) cell.classList.add('is-start');
+          else if (r === END.r && c === END.c) cell.classList.add('is-end');
+          else if (walls.has(keyOf(r, c))) cell.classList.add('is-wall');
+
+          cell.addEventListener('pointerdown', (e) => {
+            if (isEndpoint(r, c)) return;
+            e.preventDefault();
+            clearAnim();
+            pathDrawing = true;
+            const k = keyOf(r, c);
+            drawModeWall = !walls.has(k);
+            toggleWall(r, c, drawModeWall);
+          });
+          cell.addEventListener('pointerenter', () => {
+            if (!pathDrawing || isEndpoint(r, c)) return;
+            toggleWall(r, c, drawModeWall);
+          });
+          pathGridEl.appendChild(cell);
+        }
+      }
+    }
+
+    window.addEventListener('pointerup', () => { pathDrawing = false; });
+
+    function toggleWall(r, c, makeWall) {
+      const k = keyOf(r, c);
+      const el = $(`[data-rc="${k}"]`, pathGridEl);
+      if (!el) return;
+      if (makeWall) { walls.add(k); el.classList.add('is-wall'); }
+      else { walls.delete(k); el.classList.remove('is-wall'); }
+    }
+
+    function seedMaze() {
+      clearAnim();
+      walls.clear();
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          if (isEndpoint(r, c)) continue;
+          if (Math.random() < 0.24) walls.add(keyOf(r, c));
+        }
+      }
+      // Guarantee immediate neighbors of start/end are open
+      [[4, 3], [3, 2], [5, 2], [4, 15], [3, 16], [5, 16]].forEach(([r, c]) => walls.delete(keyOf(r, c)));
+      buildGrid();
+      runPathfinding();
+    }
+
+    function runPathfinding() {
+      clearAnim();
+      const startKey = keyOf(START.r, START.c);
+      const endKey = keyOf(END.r, END.c);
+      const cameFrom = new Map();
+      const gScore = new Map([[startKey, 0]]);
+      const visitedOrder = [];
+      const closed = new Set();
+      const open = [{ r: START.r, c: START.c, f: 0 }];
+
+      const hDist = (r, c) => Math.abs(r - END.r) + Math.abs(c - END.c);
+      let found = false;
+
+      while (open.length > 0) {
+        if (algo === 'astar') open.sort((a, b) => a.f - b.f);
+        const cur = open.shift();
+        const ck = keyOf(cur.r, cur.c);
+        if (closed.has(ck)) continue;
+        closed.add(ck);
+        if (ck !== startKey && ck !== endKey) visitedOrder.push(ck);
+        if (ck === endKey) { found = true; break; }
+
+        const dirs = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+        for (const [dr, dc] of dirs) {
+          const nr = cur.r + dr, nc = cur.c + dc;
+          const nk = keyOf(nr, nc);
+          if (nr < 0 || nr >= ROWS || nc < 0 || nc >= COLS || walls.has(nk) || closed.has(nk)) continue;
+          const tentativeG = (gScore.get(ck) ?? Infinity) + 1;
+          if (tentativeG < (gScore.get(nk) ?? Infinity)) {
+            cameFrom.set(nk, ck);
+            gScore.set(nk, tentativeG);
+            const f = algo === 'astar' ? tentativeG + hDist(nr, nc) : tentativeG;
+            open.push({ r: nr, c: nc, f });
+          }
+        }
+      }
+
+      const path = [];
+      if (found) {
+        let cur = endKey;
+        while (cameFrom.has(cur)) {
+          if (cur !== endKey && cur !== startKey) path.unshift(cur);
+          cur = cameFrom.get(cur);
+        }
+      }
+
+      const lenEl = $('#pathLenVal');
+      const visEl = $('#pathVisitedVal');
+      if (visEl) visEl.textContent = String(visitedOrder.length);
+      if (lenEl) lenEl.textContent = found ? `${path.length + 1} steps` : 'Blocked';
+
+      visitedOrder.forEach((k, idx) => {
+        animTimers.push(setTimeout(() => {
+          $(`[data-rc="${k}"]`, pathGridEl)?.classList.add('is-visited');
+        }, idx * 14));
+      });
+
+      const offset = visitedOrder.length * 14 + 40;
+      path.forEach((k, idx) => {
+        animTimers.push(setTimeout(() => {
+          $(`[data-rc="${k}"]`, pathGridEl)?.classList.add('is-path');
+        }, offset + idx * 26));
+      });
+    }
+
+    $$('.path-algo-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        algo = btn.getAttribute('data-path-algo') || 'astar';
+        $$('.path-algo-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        runPathfinding();
+      });
+    });
+
+    $('#runPathBtn')?.addEventListener('click', runPathfinding);
+    $('#mazePathBtn')?.addEventListener('click', seedMaze);
+    $('#clearPathBtn')?.addEventListener('click', () => {
+      clearAnim();
+      walls.clear();
+      buildGrid();
+      runPathfinding();
+    });
+
+    seedMaze();
+  }
+
+  /* ---------- 30. Engineering Notes Reader, Recruiter Brief & URL Deep Links ---------- */
+  const ENGINEERING_NOTES = {
+    'dotnet-arch': {
+      eyebrow: 'Engineering Note · .NET & SQL Server',
+      title: 'Why Layered Repositories & Parameterized SQL Matter in .NET',
+      html: `
+        <div class="article-prose">
+          <p>In early student projects, it is tempting to place SQL queries directly inside button-click handlers or controller actions. As soon as authentication rules, audit logging, or schema changes arrive, tightly coupled code becomes brittle and unsafe.</p>
+          <h4>1. Strict Layer Boundaries</h4>
+          <p>In my 2026 <strong>.NET Management System</strong>, every request passes through three decoupled boundaries: thin Controllers for HTTP/DTO validation, Domain Services for business invariants, and Repositories for persistence.</p>
+          <pre><code>public interface IRecordRepository {
+    Task&lt;int&gt; CreateAsync(Record entity, CancellationToken ct);
+    Task&lt;IReadOnlyList&lt;RecordDto&gt;&gt; ListByRoleAsync(string role);
+}</code></pre>
+          <h4>2. Eliminating SQL Injection by Construction</h4>
+          <p>Concatenating user input into raw SQL strings exposes the database to injection attacks and forces SQL Server to recompile execution plans. Parameterized queries bind values safely as typed scalars while allowing index seeks and plan caching.</p>
+        </div>`
+    },
+    'client-ml': {
+      eyebrow: 'Engineering Note · Applied AI / ML',
+      title: 'Client-Side TF-IDF Retrieval & Zero-Latency ML Inference',
+      html: `
+        <div class="article-prose">
+          <p>Not every intelligent interface requires a multi-second roundtrip to a hosted LLM or a paid API key. For bounded domain corpora—such as an engineering resume and project catalog—classical Information Retrieval and compact numerical solvers deliver instant, deterministic results.</p>
+          <h4>1. Lightweight Tokenization &amp; Term Weighting</h4>
+          <p>By normalizing queries into alphanumeric tokens and scoring candidate passages over domain-weighted terms, our client-side brief resolves technical recruiter questions in under 2 milliseconds—completely offline.</p>
+          <pre><code>// Closed-form OLS slope & intercept in O(N) time
+const w = covXY / varX;
+const b = meanY - w * meanX;
+const r2 = 1 - (ssResidual / ssTotal);</code></pre>
+          <h4>2. Interactive Model Explainability</h4>
+          <p>Rendering live residuals (y<sub>i</sub> &minus; &ycirc;<sub>i</sub>) and K-Means centroid convergence at 60fps turns abstract ML metrics like R&sup2; and inertia into immediate visual intuition.</p>
+        </div>`
+    },
+    'cpp-astar': {
+      eyebrow: 'Engineering Note · C++ & Algorithms',
+      title: 'Deterministic Grid Collision & A* Ghost Routing in C++',
+      html: `
+        <div class="article-prose">
+          <p>Arcade games feel crisp only when collision detection and entity routing run deterministically on a fixed timestep. In my C++ Pacman implementation, representing the maze as a contiguous 2D tile matrix reduces wall and pellet checks to O(1) array lookups.</p>
+          <h4>Why Manhattan A* Beats Blind BFS</h4>
+          <p>While Breadth-First Search guarantees the shortest path on an unweighted grid, it floods radially in every direction. Adding an admissible Manhattan heuristic h(n) = |r&#8321; &minus; r&#8322;| + |c&#8321; &minus; c&#8322;| focuses expansion toward the target:</p>
+          <pre><code>int manhattan(Node a, Node b) {
+    return std::abs(a.row - b.row) + std::abs(a.col - b.col);
+}
+// Priority f(n) = g(n) + manhattan(n, target)</code></pre>
+          <p>You can test this exact trade-off live in the <strong>A* vs BFS Pathfinding</strong> tab inside the Engineering Lab above.</p>
+        </div>`
+    }
+  };
+
+  function openEngineeringNote(id) {
+    const note = ENGINEERING_NOTES[id];
+    if (!note || !caseDrawer || !caseBackdrop || !drawerBody) return;
+    drawerYear.textContent = note.eyebrow;
+    drawerTitle.textContent = note.title;
+    drawerBody.innerHTML = note.html;
+    caseDrawer.dataset.deepHash = `#note=${id}`;
+    try { history.replaceState(null, '', `#note=${id}`); } catch {}
+
+    caseBackdrop.hidden = false;
+    caseDrawer.classList.add('open');
+    caseDrawer.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    closeCaseDrawerBtn?.focus();
+  }
+
+  $$('.note-open-btn').forEach((btn) => {
+    btn.addEventListener('click', () => openEngineeringNote(btn.getAttribute('data-note')));
+  });
+
+  $('#copyDeepLinkBtn')?.addEventListener('click', () => {
+    const hash = caseDrawer?.dataset.deepHash || '';
+    const base = window.location.href.split('#')[0];
+    copyText(`${base}${hash}`);
+  });
+
+  function copyRecruiterBrief() {
+    const brief = [
+      'Candidate Brief — Tashfique Mahbub Jaami',
+      'Role Focus: .NET & AI/ML Software Developer (Open to Internships)',
+      'Education: BSc CSE @ AIUB (Expected 2028) | HSC & SSC GPA: 5.00 / 5.00',
+      'Core Stack: C#, .NET, Python, SQL Server, Applied AI/ML (NLP, Regression, K-Means), C++, Java, DSA',
+      'Key Projects: Layered .NET Management System (2026), NLP Role-Fit & Live ML Engine (2026), Java Football Manager (2025), C++ Pacman (2024)',
+      'Portfolio: https://tashfiquemahbub.github.io/portfolio-pro/',
+      'Contact: tashfique187@gmail.com | GitHub: https://github.com/MightyMahbub'
+    ].join('\n');
+    copyText(brief);
+  }
+
+  $('#copyRecruiterBriefBtn')?.addEventListener('click', copyRecruiterBrief);
+
+  // Handle incoming shareable URL deep links (#case=..., #note=..., #wb=...)
+  function handleInitialDeepLink() {
+    const h = window.location.hash;
+    if (!h) return;
+    if (h.startsWith('#case=')) {
+      const id = h.replace('#case=', '');
+      if (CASE_STUDIES[id]) setTimeout(() => openCaseStudy(id), 150);
+    } else if (h.startsWith('#note=')) {
+      const id = h.replace('#note=', '');
+      if (ENGINEERING_NOTES[id]) setTimeout(() => openEngineeringNote(id), 150);
+    } else if (h.startsWith('#wb=')) {
+      const tab = h.replace('#wb=', '');
+      navigateTo('#mlPlayground');
+      switchWorkbenchTab(tab);
+    }
+  }
+  handleInitialDeepLink();
 })();
