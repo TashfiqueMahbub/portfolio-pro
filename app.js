@@ -380,6 +380,26 @@
     });
   });
 
+  // Full-resolution photo lightbox for Leadership & ECA cards
+  document.querySelectorAll('[data-lightbox-img]').forEach(function (box) {
+    function openPhoto() {
+      if (!caseModal) return;
+      var src = box.getAttribute('data-lightbox-img');
+      var ttl = box.getAttribute('data-lightbox-title') || 'Leadership & ECA';
+      caseModalTag.textContent = 'Leadership & Extra-Curricular Gallery';
+      caseModalTitle.textContent = ttl;
+      caseModalBody.innerHTML = '<div class="lightbox-img-frame"><img src="' + src + '" alt="' + ttl + '"></div>';
+      caseModal.hidden = false;
+    }
+    box.addEventListener('click', openPhoto);
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openPhoto();
+      }
+    });
+  });
+
   if (closeCaseBtn) {
     closeCaseBtn.addEventListener('click', function () { caseModal.hidden = true; });
   }
