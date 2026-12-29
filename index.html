@@ -1,1493 +1,684 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark" data-palette="emerald">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tashfique Mahbub Jaami — .NET &amp; AI/ML Software Developer</title>
-  <meta name="description" content="Portfolio of Tashfique Mahbub Jaami, Computer Science & Engineering student at AIUB specializing in C#, .NET, Applied AI/ML, NLP, SQL Server, and C++.">
+  <title>Tashfique Mahbub Jaami — Software &amp; AI/ML Engineer</title>
+  <meta name="description" content="Portfolio of Tashfique Mahbub Jaami — BSc CSE at AIUB, .NET & SQL Server Engineer, and Applied AI/ML Developer.">
   <meta name="author" content="Tashfique Mahbub Jaami">
-  <meta name="theme-color" content="#0f172a">
 
-  <!-- Open Graph / LinkedIn / Social Sharing -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Tashfique Mahbub Jaami — Software Engineer & .NET Developer">
-  <meta property="og:description" content="Computer Science & Engineering student at AIUB building structured .NET, C++, Java, and web applications.">
-  <meta property="og:image" content="assets/profile.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Tashfique Mahbub Jaami — Software Engineer & .NET Developer">
-  <meta name="twitter:description" content="Computer Science & Engineering student at AIUB specializing in C#, .NET, SQL, and algorithms.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23071715'/%3E%3Cpath d='M18 44 L32 16 L46 44 Z' fill='none' stroke='%2334d399' stroke-width='3.5' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='34' r='5' fill='%232dd4bf'/%3E%3C/svg%3E">
 
-  <!-- Crisp Inline SVG Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='system-ui,sans-serif' font-weight='700' font-size='26'%3EJM%3C/text%3E%3C/svg%3E">
-
-  <!-- Modern Formal Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 
   <link rel="stylesheet" href="style.css">
 
-  <!-- Prevent theme & accent flash on load -->
   <script>
     (function () {
       try {
-        var saved = localStorage.getItem('tmj-theme');
-        if (saved === 'dark' || saved === 'light') {
-          document.documentElement.setAttribute('data-theme', saved);
-        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-          document.documentElement.setAttribute('data-theme', 'dark');
-        }
-        var accent = localStorage.getItem('tmj-accent');
-        if (accent) document.documentElement.setAttribute('data-accent', accent);
+        var t = localStorage.getItem('jaami-theme');
+        var p = localStorage.getItem('jaami-palette');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+        if (p) document.documentElement.setAttribute('data-palette', p);
       } catch (e) {}
     })();
-  </script>
-
-  <!-- Structured Data (JSON-LD) -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Tashfique Mahbub Jaami",
-    "jobTitle": "Computer Science & Engineering Student | .NET & AI/ML Developer",
-    "affiliation": {
-      "@type": "CollegeOrUniversity",
-      "name": "American International University-Bangladesh (AIUB)"
-    },
-    "email": "mailto:tashfique187@gmail.com",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Dhaka",
-      "addressCountry": "BD"
-    },
-    "sameAs": [
-      "https://github.com/MightyMahbub",
-      "https://www.facebook.com/tashfique.mahbub"
-    ]
-  }
   </script>
 </head>
 
 <body>
-  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-  <div class="cursor-ring" id="cursorRing" aria-hidden="true"><span class="cursor-label" id="cursorLabel"></span></div>
+  <a href="#home" class="skip-link">Skip to content</a>
 
-  <!-- FLOATING SECTION PROGRESS DOTS (DESKTOP) -->
-  <nav class="section-dots" id="sectionDots" aria-label="Section Progress">
-    <a href="#home" class="s-dot active" data-label="Home" aria-label="Home"></a>
-    <a href="#about" class="s-dot" data-label="About" aria-label="About"></a>
-    <a href="#skills" class="s-dot" data-label="Skills & Radar" aria-label="Skills"></a>
-    <a href="#projects" class="s-dot" data-label="Projects" aria-label="Projects"></a>
-    <a href="#lab" class="s-dot" data-label="Engineering Lab" aria-label="Engineering Lab"></a>
-    <a href="#education" class="s-dot" data-label="Journey & Edu" aria-label="Education"></a>
-    <a href="#notes" class="s-dot" data-label="Engineering Notes" aria-label="Engineering Notes"></a>
-    <a href="#contact" class="s-dot" data-label="Contact" aria-label="Contact"></a>
-  </nav>
+  <!-- REAL-TIME 3D VERTEX-MORPHING SCULPTURE STAGE -->
+  <div class="sculpture-stage" id="sculptureStage" aria-hidden="true">
+    <canvas id="morphCanvas"></canvas>
+    <div class="ambient-glow glow-a"></div>
+    <div class="ambient-glow glow-b"></div>
+  </div>
 
-  <a href="#main-content" class="skip-link">Skip to main content</a>
-
-  <!-- HEADER & NAVIGATION -->
-  <header class="site-header" id="siteHeader">
-    <nav class="navbar container" aria-label="Primary Navigation">
-      <a href="#home" class="brand" aria-label="Tashfique Mahbub Jaami Home">
-        <span class="brand-mark">JM</span>
-        <span class="brand-text">Tashfique M. Jaami</span>
+  <!-- MINIMAL TOP STATUS STRIP -->
+  <header class="top-strip">
+    <div class="shell top-strip-inner">
+      <a href="#home" class="signature">
+        <span class="sig-gem"></span>
+        <strong>Tashfique M. Jaami</strong>
+        <span class="sig-tag">.NET &amp; AI/ML</span>
       </a>
 
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#lab">Lab</a></li>
-        <li><a href="#notes">Notes</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
+      <div class="top-controls">
+        <span class="live-clock-pill" title="Local Time in Dhaka, Bangladesh">
+          <i class="far fa-clock"></i> Dhaka &middot; <strong id="bdLiveClock">--:--</strong>
+        </span>
 
-      <div class="nav-actions">
-        <button type="button" class="icon-btn cmd-trigger" id="cmdOpenBtn" aria-label="Open Command Palette" title="Command Palette (Ctrl+K)">
-          <i class="fas fa-terminal" aria-hidden="true"></i>
-          <kbd>Ctrl K</kbd>
-        </button>
-
-        <div class="accent-picker-wrap">
-          <button type="button" class="icon-btn accent-btn" id="accentToggleBtn" aria-label="Change accent color palette" aria-expanded="false" title="Accent Palette">
-            <span class="accent-swatch-dot" aria-hidden="true"></span>
-          </button>
-          <div class="accent-popover" id="accentPopover" hidden role="menu" aria-label="Select accent color">
-            <button type="button" class="accent-opt" data-set-accent="cobalt" role="menuitem"><span class="sw sw-cobalt"></span>Cobalt (.NET)</button>
-            <button type="button" class="accent-opt" data-set-accent="violet" role="menuitem"><span class="sw sw-violet"></span>Violet (AI/ML)</button>
-            <button type="button" class="accent-opt" data-set-accent="emerald" role="menuitem"><span class="sw sw-emerald"></span>Emerald (Systems)</button>
-            <button type="button" class="accent-opt" data-set-accent="amber" role="menuitem"><span class="sw sw-amber"></span>Amber (Executive)</button>
-          </div>
+        <!-- 4 EYE-SOOTHING CHAMELEON PALETTES -->
+        <div class="palette-bar" role="group" aria-label="Color Palette">
+          <button type="button" class="pal-dot active" data-set-palette="emerald" title="Emerald Sage"><span class="p-emerald"></span></button>
+          <button type="button" class="pal-dot" data-set-palette="sapphire" title="Glacier Sapphire"><span class="p-sapphire"></span></button>
+          <button type="button" class="pal-dot" data-set-palette="amethyst" title="Velvet Amethyst"><span class="p-amethyst"></span></button>
+          <button type="button" class="pal-dot" data-set-palette="rose" title="Rose Champagne"><span class="p-rose"></span></button>
         </div>
 
-        <button type="button" class="icon-btn" id="soundToggle" aria-label="Toggle subtle UI sound effects" aria-pressed="false" title="UI Sound Effects (Off)">
-          <i class="fas fa-volume-xmark" id="soundIcon" aria-hidden="true"></i>
+        <button type="button" class="icon-pill" id="themeToggleBtn" aria-label="Switch Light or Dark Mode" title="Toggle Light / Dark Mode">
+          <i class="fas fa-sun" id="themeToggleIcon"></i>
         </button>
 
-        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle dark and light theme" title="Toggle Theme">
-          <i class="fas fa-moon" id="themeIcon" aria-hidden="true"></i>
-        </button>
-
-        <a href="#contact" class="btn btn-primary btn-sm nav-cta">Get in Touch</a>
-
-        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
-          <i class="fas fa-bars" aria-hidden="true"></i>
+        <button type="button" class="icon-pill" id="toggle3dBtn" aria-label="Toggle 3D Sculpture" title="Toggle 3D Morphing Sculpture">
+          <i class="fas fa-wand-magic-sparkles"></i>
         </button>
       </div>
-    </nav>
+    </div>
   </header>
 
-  <!-- MOBILE NAVIGATION DRAWER -->
-  <div class="mobile-drawer-backdrop" id="mobileBackdrop" hidden></div>
-  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation" aria-hidden="true">
-    <div class="mobile-drawer-header">
-      <span class="brand-text">Navigation</span>
-      <button type="button" class="icon-btn" id="mobileCloseBtn" aria-label="Close navigation menu">
-        <i class="fas fa-times" aria-hidden="true"></i>
-      </button>
-    </div>
-    <ul class="mobile-nav-list">
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#lab">Architecture Lab</a></li>
-      <li><a href="#notes">Engineering Notes</a></li>
-      <li><a href="#education">Education</a></li>
-      <li><a href="#leadership">Leadership</a></li>
-      <li><a href="#endorsement">Endorsement</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <div class="mobile-drawer-footer">
-      <button type="button" class="btn btn-outline full-width" id="mobileResumeBtn">
-        <i class="fas fa-file-pdf" aria-hidden="true"></i> Preview Resume
-      </button>
-      <a href="#contact" class="btn btn-primary full-width">Get in Touch</a>
-    </div>
-  </aside>
+  <!-- FLOATING VISION-OS BOTTOM GLASS DOCK (100% UNIQUE NAVIGATION) -->
+  <nav class="vision-dock" aria-label="Primary Navigation">
+    <a href="#home" class="dock-item active" data-shape="0">
+      <i class="fas fa-compass"></i>
+      <span>Home</span>
+    </a>
+    <a href="#about" class="dock-item" data-shape="1">
+      <i class="fas fa-user-astronaut"></i>
+      <span>Story</span>
+    </a>
+    <a href="#projects" class="dock-item" data-shape="2">
+      <i class="fas fa-cubes"></i>
+      <span>Work</span>
+    </a>
+    <a href="#ml-notes" class="dock-item" data-shape="3">
+      <i class="fas fa-brain"></i>
+      <span>AI Vault</span>
+    </a>
+    <a href="#journey" class="dock-item" data-shape="4">
+      <i class="fas fa-graduation-cap"></i>
+      <span>Journey</span>
+    </a>
+    <a href="#contact" class="dock-item" data-shape="5">
+      <i class="fas fa-paper-plane"></i>
+      <span>Contact</span>
+    </a>
+    <span class="dock-divider" aria-hidden="true"></span>
+    <button type="button" class="dock-item dock-ai-btn" id="aiOrbBtn" aria-label="Open AI Brief">
+      <i class="fas fa-robot"></i>
+      <span>Ask AI</span>
+    </button>
+  </nav>
 
-  <main id="main-content">
-    <!-- HERO SECTION -->
-    <section id="home" class="hero">
-      <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
-      <div class="hero-grid-bg" aria-hidden="true"></div>
-      <div class="hero-aura hero-aura-1" aria-hidden="true"></div>
-      <div class="hero-aura hero-aura-2" aria-hidden="true"></div>
-      <div class="container hero-layout">
-        <div class="hero-content">
-          <div class="status-pill hero-anim" style="--delay: 0ms;">
-            <span class="status-dot" aria-hidden="true"></span>
+  <!-- MAIN EDITORIAL PORTFOLIO FLOW -->
+  <main class="editorial-main">
+
+    <!-- ===================================================================
+         SECTION 1: HERO — INTERACTIVE 3D MORPH SCULPTURE + IDENTITY
+         =================================================================== -->
+    <section id="home" class="chapter hero-chapter" data-shape-index="0">
+      <div class="shell hero-layout">
+        <div class="hero-copy-col">
+          <div class="avail-chip">
+            <span class="pulse-ring"></span>
             <span>Open to .NET, AI/ML &amp; Software Engineering Internships</span>
           </div>
 
-          <h1 class="hero-title hero-anim" style="--delay: 90ms;">Tashfique Mahbub Jaami</h1>
-          <p class="hero-role hero-anim" style="--delay: 170ms;">
-            Computer Science &amp; Engineering Student &middot;
-            <span class="role-rotator accent-text" id="roleRotator" aria-live="polite">.NET &amp; AI/ML Developer</span>
+          <h1 class="editorial-h1">
+            Engineering clean systems &amp; <span class="serif-italic">intelligent</span> software.
+          </h1>
+
+          <p class="hero-intro">
+            I'm <strong>Tashfique Mahbub Jaami</strong> — a Computer Science &amp; Engineering undergraduate at <strong>AIUB</strong> specializing in <span class="ink-accent">C# / .NET</span>, <span class="ink-accent">SQL Server</span>, <span class="ink-accent">C++ / Java</span>, and <span class="ink-accent">Applied Machine Learning</span>.
           </p>
 
-          <p class="hero-summary hero-anim" style="--delay: 250ms;">
-            I design and build structured, maintainable software using C#, the .NET ecosystem, SQL Server, Python, and Applied AI/ML. Grounded in algorithms, NLP retrieval, and object-oriented architecture, I turn complex data and business rules into dependable systems.
-          </p>
-
-          <div class="hero-focus-tags hero-anim" style="--delay: 320ms;" aria-label="Core Focus Areas">
-            <span><i class="fas fa-layer-group" aria-hidden="true"></i> C# / .NET</span>
-            <span><i class="fas fa-brain" aria-hidden="true"></i> AI / ML &amp; NLP</span>
-            <span><i class="fas fa-database" aria-hidden="true"></i> SQL &amp; DBMS</span>
-            <span><i class="fas fa-microchip" aria-hidden="true"></i> C++ &amp; DSA</span>
-          </div>
-
-          <div class="hero-actions hero-anim" style="--delay: 400ms;">
-            <a href="#projects" class="btn btn-primary">
-              <span>Explore Projects</span>
-              <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          <div class="hero-actions">
+            <a href="#projects" class="btn-lush">
+              <span>Explore Selected Work</span>
+              <i class="fas fa-arrow-up-right-from-square"></i>
             </a>
-            <button type="button" class="btn btn-outline" id="openResumeBtn">
-              <i class="fas fa-file-lines" aria-hidden="true"></i>
-              <span>Preview Resume</span>
+            <button type="button" class="btn-glass" id="openResumeHeroBtn">
+              <i class="fas fa-file-pdf"></i>
+              <span>Curriculum Vitae</span>
             </button>
-            <button type="button" class="btn btn-ghost copy-email-btn" data-copy="tashfique187@gmail.com" title="Copy email address">
-              <i class="far fa-copy" aria-hidden="true"></i>
+            <button type="button" class="btn-glass inline-copy-btn" data-copy="tashfique187@gmail.com">
+              <i class="far fa-copy"></i>
               <span>Copy Email</span>
             </button>
           </div>
-        </div>
 
-        <div class="hero-visual hero-anim" style="--delay: 220ms;">
-          <div class="portrait-card" id="portraitTiltCard">
-            <div class="portrait-frame">
-              <img src="assets/profile.jpg" alt="Portrait of Tashfique Mahbub Jaami" width="420" height="500" fetchpriority="high">
+          <!-- QUICK CREDENTIAL RIBBON -->
+          <div class="hero-metrics">
+            <div class="h-metric">
+              <strong>5.00</strong>
+              <span>GPA in HSC &amp; SSC</span>
             </div>
-            <div class="portrait-meta">
-              <div class="meta-item">
-                <span class="meta-label">Institution</span>
-                <span class="meta-value">AIUB &middot; BSc CSE '28</span>
-              </div>
-              <div class="meta-divider" aria-hidden="true"></div>
-              <div class="meta-item">
-                <span class="meta-label">Dhaka, BD (UTC+6)</span>
-                <span class="meta-value mono-clock" id="dhakaClock">--:-- --</span>
-              </div>
+            <div class="h-metric">
+              <strong>5+</strong>
+              <span>.NET, AI &amp; C++ Systems</span>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- KINETIC TECH STACK RIBBON -->
-    <div class="tech-ribbon" aria-label="Core Technologies">
-      <div class="tech-ribbon-track">
-        <div class="tech-ribbon-group">
-          <span><i class="fas fa-code" aria-hidden="true"></i> C# / .NET</span>
-          <span><i class="fas fa-brain" aria-hidden="true"></i> Applied AI / ML</span>
-          <span><i class="fab fa-python" aria-hidden="true"></i> Python &amp; NumPy</span>
-          <span><i class="fas fa-magnifying-glass-chart" aria-hidden="true"></i> NLP &amp; TF-IDF</span>
-          <span><i class="fas fa-database" aria-hidden="true"></i> SQL Server</span>
-          <span><i class="fas fa-microchip" aria-hidden="true"></i> C++ &amp; DSA</span>
-          <span><i class="fab fa-java" aria-hidden="true"></i> Java OOP</span>
-          <span><i class="fas fa-layer-group" aria-hidden="true"></i> Layered Architecture</span>
-          <span><i class="fab fa-git-alt" aria-hidden="true"></i> Git &amp; GitHub</span>
-        </div>
-        <div class="tech-ribbon-group" aria-hidden="true">
-          <span><i class="fas fa-code"></i> C# / .NET</span>
-          <span><i class="fas fa-brain"></i> Applied AI / ML</span>
-          <span><i class="fab fa-python"></i> Python &amp; NumPy</span>
-          <span><i class="fas fa-magnifying-glass-chart"></i> NLP &amp; TF-IDF</span>
-          <span><i class="fas fa-database"></i> SQL Server</span>
-          <span><i class="fas fa-microchip"></i> C++ &amp; DSA</span>
-          <span><i class="fab fa-java"></i> Java OOP</span>
-          <span><i class="fas fa-layer-group"></i> Layered Architecture</span>
-          <span><i class="fab fa-git-alt"></i> Git &amp; GitHub</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- ABOUT & PHILOSOPHY -->
-    <section id="about" class="section reveal">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">01 / Profile</span>
-          <h2 class="section-title">About &amp; Engineering Philosophy</h2>
-        </div>
-
-        <div class="about-grid">
-          <div class="about-narrative card-surface">
-            <p class="lead-text">
-              I am an undergraduate Computer Science &amp; Engineering student at American International University-Bangladesh (AIUB), specializing in C#, .NET, Applied AI/ML, relational databases, and algorithmic problem solving.
-            </p>
-            <p>
-              My engineering approach prioritizes clarity over complexity: layered architecture, clean object-oriented boundaries, and readable code that scales cleanly as requirements evolve. Alongside software development, my background in Model United Nations and English debating has sharpened my technical communication and team leadership.
-            </p>
-
-            <div class="kpi-row">
-              <div class="kpi-item">
-                <span class="kpi-value" data-count-to="5.00" data-decimals="2">5.00</span>
-                <span class="kpi-label">GPA in HSC &amp; SSC</span>
-              </div>
-              <div class="kpi-item">
-                <span class="kpi-value" data-count-to="2028" data-decimals="0">2028</span>
-                <span class="kpi-label">Expected BSc CSE</span>
-              </div>
-              <div class="kpi-item">
-                <span class="kpi-value" data-count-to="6" data-decimals="0" data-suffix="+">6+</span>
-                <span class="kpi-label">Leadership Roles</span>
-              </div>
-            </div>
-
-            <div class="about-actions">
-              <a href="resume.pdf" download="Tashfique_Mahbub_Jaami_Resume.pdf" class="btn btn-primary btn-sm">
-                <i class="fas fa-download" aria-hidden="true"></i>
-                <span>Download Resume (PDF)</span>
-              </a>
-              <button type="button" class="btn btn-outline btn-sm" id="copyRecruiterBriefBtn">
-                <i class="fas fa-clipboard-check" aria-hidden="true"></i>
-                <span>Copy Recruiter Brief</span>
-              </button>
-              <a href="https://github.com/MightyMahbub" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-                <i class="fab fa-github" aria-hidden="true"></i>
-                <span>GitHub Profile</span>
-              </a>
-            </div>
-          </div>
-
-          <div class="about-media">
-            <blockquote class="philosophy-card card-surface">
-              <p class="quote-mark" aria-hidden="true">&ldquo;</p>
-              <p class="quote-text">Simple goals.<br><span class="accent-text">Serious effort.</span></p>
-              <footer class="quote-caption">Guiding principle for software design, continuous learning, and execution.</footer>
-            </blockquote>
-
-            <div class="video-frame card-surface">
-              <div class="video-aspect" id="ytWrapper">
-                <button type="button" class="yt-lite" id="ytLiteBtn" data-yt-id="p5RU6qcqGo8" aria-label="Play Introduction Video">
-                  <img src="https://i.ytimg.com/vi/p5RU6qcqGo8/hqdefault.jpg" alt="Introduction Video Thumbnail" loading="lazy" decoding="async">
-                  <span class="yt-play-badge">
-                    <i class="fas fa-play" aria-hidden="true"></i>
-                    <span>Watch Intro</span>
-                  </span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SKILLS & CAPABILITIES -->
-    <section id="skills" class="section section-alt reveal">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">02 / Capabilities</span>
-          <h2 class="section-title">Technical Stack &amp; Competencies</h2>
-          <p class="section-subtitle">Core languages, architectural foundations, and communication strengths backed by coursework and projects.</p>
-        </div>
-
-        <!-- INTERACTIVE ANIMATED SKILL RADAR -->
-        <div class="radar-panel card-surface">
-          <div class="radar-canvas-wrap">
-            <canvas id="skillRadarCanvas" width="380" height="320" aria-label="Interactive Engineering Skill Radar Chart"></canvas>
-          </div>
-          <div class="radar-info">
-            <span class="mono-tag">Engineering Balance Matrix</span>
-            <h3>Full-Spectrum .NET, AI/ML &amp; CS</h3>
-            <p id="radarDetailText">Click or hover any axis below to inspect coursework and project depth across each domain.</p>
-            <div class="radar-axis-pills" id="radarAxisPills">
-              <button type="button" class="radar-pill active" data-axis="0">C# / .NET &middot; 90%</button>
-              <button type="button" class="radar-pill" data-axis="1">AI / ML &amp; NLP &middot; 84%</button>
-              <button type="button" class="radar-pill" data-axis="2">SQL &amp; DBMS &middot; 85%</button>
-              <button type="button" class="radar-pill" data-axis="3">C++ &amp; DSA &middot; 86%</button>
-              <button type="button" class="radar-pill" data-axis="4">Java &amp; Web &middot; 82%</button>
-              <button type="button" class="radar-pill" data-axis="5">Leadership &middot; 92%</button>
+            <div class="h-metric">
+              <strong>6+</strong>
+              <span>Leadership &amp; MUN Roles</span>
             </div>
           </div>
         </div>
 
-        <div class="skills-grid skills-grid-4">
-          <article class="skill-card card-surface">
-            <div class="skill-card-head">
-              <span class="skill-icon"><i class="fas fa-code" aria-hidden="true"></i></span>
-              <h3>Languages &amp; Web</h3>
-            </div>
-            <p class="skill-desc">Primary stack for backend systems, ML scripting, and modern web interfaces.</p>
-            <ul class="pill-list">
-              <li class="pill-highlight">C# / .NET</li>
-              <li class="pill-highlight">Python</li>
-              <li class="pill-highlight">SQL / SQL Server</li>
-              <li>C++</li>
-              <li>Java</li>
-              <li>JavaScript (ES6+)</li>
-              <li>HTML5 &amp; CSS3</li>
-            </ul>
-          </article>
-
-          <article class="skill-card card-surface">
-            <div class="skill-card-head">
-              <span class="skill-icon"><i class="fas fa-brain" aria-hidden="true"></i></span>
-              <h3>AI &amp; Machine Learning</h3>
-            </div>
-            <p class="skill-desc">Applied statistical modeling, client-side NLP retrieval, and predictive analytics.</p>
-            <ul class="pill-list">
-              <li class="pill-highlight">NLP &amp; TF-IDF Retrieval</li>
-              <li class="pill-highlight">Regression &amp; K-Means</li>
-              <li>Feature Engineering</li>
-              <li>Scikit-learn &amp; NumPy</li>
-              <li>ML.NET Foundations</li>
-              <li>Model Evaluation (MSE / R&sup2;)</li>
-            </ul>
-          </article>
-
-          <article class="skill-card card-surface">
-            <div class="skill-card-head">
-              <span class="skill-icon"><i class="fas fa-cubes" aria-hidden="true"></i></span>
-              <h3>Engineering Foundations</h3>
-            </div>
-            <p class="skill-desc">Core computer science principles and daily development workflows.</p>
-            <ul class="pill-list">
-              <li>Data Structures &amp; Algorithms</li>
-              <li>Object-Oriented Programming</li>
-              <li>Layered Architecture</li>
-              <li>Database Management (DBMS)</li>
-              <li>REST API Integration</li>
-              <li>Git &amp; GitHub</li>
-            </ul>
-          </article>
-
-          <article class="skill-card card-surface">
-            <div class="skill-card-head">
-              <span class="skill-icon"><i class="fas fa-globe" aria-hidden="true"></i></span>
-              <h3>Languages &amp; Collaboration</h3>
-            </div>
-            <p class="skill-desc">Multilingual communication and cross-functional leadership.</p>
-            <div class="lang-list">
-              <div class="lang-row">
-                <span class="lang-name">Bengali</span>
-                <span class="lang-level">Native</span>
-              </div>
-              <div class="lang-row">
-                <span class="lang-name">English</span>
-                <span class="lang-level">Professional Fluency</span>
-              </div>
-              <div class="lang-row">
-                <span class="lang-name">Japanese</span>
-                <span class="lang-level lang-level-muted">Beginner &middot; Learning</span>
-              </div>
-            </div>
-            <ul class="pill-list pill-list-compact">
-              <li>Problem Solving</li>
-              <li>Team Leadership</li>
-              <li>Agile Workflow</li>
-              <li>Public Relations</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROJECTS & CASE STUDIES -->
-    <section id="projects" class="section reveal">
-      <div class="container">
-        <div class="section-header section-header-row">
-          <div>
-            <span class="section-eyebrow">03 / Engineering Work</span>
-            <h2 class="section-title">Selected Projects &amp; Case Studies</h2>
-            <p class="section-subtitle">Inspect architecture, key challenges, and source repositories.</p>
+        <!-- RIGHT SIDE: INTERACTIVE 3D SCULPTURE VIEWPORT + FLOATING PORTRAIT PILL -->
+        <div class="hero-sculpture-zone">
+          <div class="sculpture-caption-pill">
+            <span class="shape-indicator" id="shapeNameBadge">3D Form 01 &middot; Harmonic Torus Knot</span>
+            <small>Drag anywhere on the 3D sculpture to spin &middot; Scroll to morph</small>
           </div>
-          <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
-            <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
-            <button type="button" class="filter-btn" data-filter="dotnet" role="tab" aria-selected="false">.NET &amp; Backend</button>
-            <button type="button" class="filter-btn" data-filter="aiml" role="tab" aria-selected="false">AI &amp; ML</button>
-            <button type="button" class="filter-btn" data-filter="systems" role="tab" aria-selected="false">Systems &amp; OOP</button>
-            <button type="button" class="filter-btn" data-filter="web" role="tab" aria-selected="false">Web &amp; APIs</button>
-          </div>
-        </div>
 
-        <!-- FEATURED FLAGSHIP PROJECT -->
-        <article class="project-featured card-surface" data-category="dotnet">
-          <div class="project-featured-media">
-            <img src="assets/net.jpg" alt=".NET Management System preview" width="800" height="500" loading="lazy">
-            <span class="project-year-tag">Featured &middot; 2026</span>
-          </div>
-          <div class="project-featured-body">
-            <div class="project-meta-line">
-              <span class="mono-tag">C# / .NET</span>
-              <span class="mono-tag">SQL Server</span>
-              <span class="mono-tag">Layered Architecture</span>
-            </div>
-            <h3>.NET Management System</h3>
-            <p>
-              A web-based management system engineered with C#, .NET, and SQL Server. Designed with clean separation of concerns across presentation, business logic, and data access layers, featuring user authentication and full relational CRUD workflows.
-            </p>
-            <ul class="project-highlights">
-              <li><i class="fas fa-check" aria-hidden="true"></i> Implemented role-aware authentication and structured CRUD operations</li>
-              <li><i class="fas fa-check" aria-hidden="true"></i> Normalized SQL Server schema with parameterized data access</li>
-              <li><i class="fas fa-check" aria-hidden="true"></i> Enforced OOP principles across decoupled service and repository layers</li>
-            </ul>
-            <div class="project-card-actions">
-              <button type="button" class="btn btn-primary btn-sm case-study-trigger" data-project="dotnet-system">
-                <i class="fas fa-diagram-project" aria-hidden="true"></i>
-                <span>View Case Study</span>
-              </button>
-              <!-- TODO: Replace with your .NET Management System GitHub repository URL when public -->
-              <a href="https://github.com/MightyMahbub" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-                <i class="fab fa-github" aria-hidden="true"></i>
-                <span>GitHub Profile</span>
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <!-- PROJECT GRID -->
-        <div class="projects-grid projects-grid-2">
-          <article class="project-card card-surface" data-category="aiml">
-            <div class="project-card-media ai-project-visual">
-              <div class="ai-visual-mesh" aria-hidden="true">
-                <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice">
-                  <defs>
-                    <linearGradient id="aiGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stop-color="#0f172a"/>
-                      <stop offset="100%" stop-color="#1e3a8a"/>
-                    </linearGradient>
-                  </defs>
-                  <rect width="400" height="220" fill="url(#aiGrad)"/>
-                  <g stroke="rgba(56,189,248,0.32)" stroke-width="1.3">
-                    <line x1="70" y1="60" x2="195" y2="50"/><line x1="70" y1="60" x2="195" y2="110"/><line x1="70" y1="60" x2="195" y2="170"/>
-                    <line x1="70" y1="115" x2="195" y2="50"/><line x1="70" y1="115" x2="195" y2="110"/><line x1="70" y1="115" x2="195" y2="170"/>
-                    <line x1="70" y1="170" x2="195" y2="110"/><line x1="70" y1="170" x2="195" y2="170"/>
-                    <line x1="195" y1="50" x2="325" y2="85"/><line x1="195" y1="110" x2="325" y2="85"/><line x1="195" y1="110" x2="325" y2="145"/><line x1="195" y1="170" x2="325" y2="145"/>
-                  </g>
-                  <g fill="#38bdf8">
-                    <circle cx="70" cy="60" r="6"/><circle cx="70" cy="115" r="6"/><circle cx="70" cy="170" r="6"/>
-                    <circle cx="195" cy="50" r="7"/><circle cx="195" cy="110" r="8" fill="#60a5fa"/><circle cx="195" cy="170" r="7"/>
-                    <circle cx="325" cy="85" r="8" fill="#22c55e"/><circle cx="325" cy="145" r="8" fill="#38bdf8"/>
-                  </g>
-                </svg>
-              </div>
-              <span class="project-year-tag">AI / ML &middot; 2026</span>
-            </div>
-            <div class="project-card-body">
-              <div class="project-meta-line">
-                <span class="mono-tag">NLP &amp; TF-IDF</span>
-                <span class="mono-tag">Regression &amp; K-Means</span>
-              </div>
-              <h3>NLP Role-Fit &amp; Live ML Inference Engine</h3>
-              <p>Zero-latency client-side NLP retrieval assistant, job-description skill alignment scorer, and interactive 2D Gradient-Descent / K-Means clustering lab.</p>
-              <div class="project-card-actions">
-                <button type="button" class="btn btn-outline btn-sm case-study-trigger" data-project="ai-ml-engine">
-                  <span>Case Study</span>
-                </button>
-                <a href="#mlPlayground" class="text-link">
-                  <i class="fas fa-flask" aria-hidden="true"></i> Try Live ML Lab <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card card-surface" data-category="systems">
-            <div class="project-card-media">
-              <img src="assets/football.jpg" alt="Football Manager Java System" width="600" height="360" loading="lazy">
-              <span class="project-year-tag">2025</span>
-            </div>
-            <div class="project-card-body">
-              <div class="project-meta-line">
-                <span class="mono-tag">Java</span>
-                <span class="mono-tag">OOP</span>
-              </div>
-              <h3>Football Manager System</h3>
-              <p>Console-based club and squad management engine modeling players, roster transfers, match statistics, and team logic using clean object-oriented design.</p>
-              <div class="project-card-actions">
-                <button type="button" class="btn btn-outline btn-sm case-study-trigger" data-project="football-manager">
-                  <span>Case Study</span>
-                </button>
-                <a href="https://github.com/MightyMahbub/Football-Manager-Java" target="_blank" rel="noopener noreferrer" class="text-link">
-                  <i class="fab fa-github" aria-hidden="true"></i> Source <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card card-surface" data-category="systems">
-            <div class="project-card-media">
-              <img src="assets/pacman.jpg" alt="Pacman Game in C++" width="600" height="360" loading="lazy">
-              <span class="project-year-tag">2024</span>
-            </div>
-            <div class="project-card-body">
-              <div class="project-meta-line">
-                <span class="mono-tag">C++</span>
-                <span class="mono-tag">Algorithms</span>
-              </div>
-              <h3>Pacman Arcade Engine</h3>
-              <p>Classic arcade implementation built in C++ featuring grid-based collision detection, deterministic game loop timing, and ghost routing logic.</p>
-              <div class="project-card-actions">
-                <button type="button" class="btn btn-outline btn-sm case-study-trigger" data-project="pacman-cpp">
-                  <span>Case Study</span>
-                </button>
-                <a href="https://github.com/MightyMahbub/Pacmangame" target="_blank" rel="noopener noreferrer" class="text-link">
-                  <i class="fab fa-github" aria-hidden="true"></i> Source <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card card-surface" data-category="web">
-            <div class="project-card-media">
-              <img src="assets/weather.jpg" alt="Real-Time Weather Website" width="600" height="360" loading="lazy">
-              <span class="project-year-tag">2024</span>
-            </div>
-            <div class="project-card-body">
-              <div class="project-meta-line">
-                <span class="mono-tag">JavaScript</span>
-                <span class="mono-tag">REST API</span>
-              </div>
-              <h3>Real-Time Weather Dashboard</h3>
-              <p>Responsive web dashboard consuming live meteorological APIs with asynchronous fetch handling, error recovery, and dynamic atmospheric metrics.</p>
-              <div class="project-card-actions">
-                <button type="button" class="btn btn-outline btn-sm case-study-trigger" data-project="weather-app">
-                  <span>Case Study</span>
-                </button>
-                <a href="https://github.com/MightyMahbub/Weather-Website" target="_blank" rel="noopener noreferrer" class="text-link">
-                  <i class="fab fa-github" aria-hidden="true"></i> Source <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                </a>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <!-- LIVE GITHUB SNAPSHOT -->
-        <div class="github-strip card-surface" id="githubStrip">
-          <div class="github-strip-left">
-            <span class="github-icon-wrap"><i class="fab fa-github" aria-hidden="true"></i></span>
+          <div class="glass-panel floating-id-card">
+            <img src="assets/profile.jpg" alt="Tashfique Mahbub Jaami" width="72" height="72">
             <div>
-              <h3 class="github-strip-title">GitHub Engineering Activity</h3>
-              <p class="github-strip-sub" id="ghStatusText">Synced with <a href="https://github.com/MightyMahbub" target="_blank" rel="noopener noreferrer">@MightyMahbub</a></p>
+              <strong>Tashfique M. Jaami</strong>
+              <span>BSc CSE @ AIUB ('28) &middot; Dhaka</span>
+              <div class="id-links">
+                <a href="https://github.com/TashfiqueMahbub" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+                <a href="#ml-notes"><i class="fas fa-book-open"></i> AI Notes</a>
+              </div>
             </div>
           </div>
-          <div class="github-stats" id="ghStats">
-            <div class="gh-stat">
-              <span class="gh-stat-val" id="ghRepos">--</span>
-              <span class="gh-stat-lbl">Public Repos</span>
-            </div>
-            <div class="gh-stat">
-              <span class="gh-stat-val" id="ghFollowers">--</span>
-              <span class="gh-stat-lbl">Followers</span>
-            </div>
-            <div class="gh-stat">
-              <span class="gh-stat-val" id="ghPrimary">C# / AI-ML</span>
-              <span class="gh-stat-lbl">Core Stack</span>
-            </div>
-          </div>
-          <a href="https://github.com/MightyMahbub" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-            <span>View All Repos</span>
-            <i class="fas fa-arrow-right" aria-hidden="true"></i>
-          </a>
         </div>
       </div>
     </section>
 
-    <!-- INTERACTIVE ENGINEERING LAB (UNIQUE SIGNATURE SECTION) -->
-    <section id="lab" class="section section-alt reveal">
-      <div class="container">
-        <div class="section-header section-header-row">
+    <!-- ===================================================================
+         SECTION 2: STORY, RECRUITER LENS & PERSONAL VIDEO BENTO
+         =================================================================== -->
+    <section id="about" class="chapter" data-shape-index="1">
+      <div class="shell">
+        <div class="chapter-head">
+          <span class="chapter-tag">01 / Profile &amp; Philosophy</span>
+          <h2>Simple goals. <span class="serif-italic">Serious effort.</span></h2>
+        </div>
+
+        <div class="bento-12">
+          <!-- RECRUITER ROLE-LENS CARD (SPAN 7) -->
+          <article class="glass-panel span-7">
+            <div class="panel-top-row">
+              <div>
+                <span class="eyebrow-txt">Interactive Role Perspective</span>
+                <h3>View My Strengths Through Your Hiring Lens</h3>
+              </div>
+              <div class="seg-control" role="tablist" aria-label="Role perspective">
+                <button type="button" class="lens-btn active" data-lens="dotnet" role="tab" aria-selected="true">.NET Backend</button>
+                <button type="button" class="lens-btn" data-lens="aiml" role="tab" aria-selected="false">AI &amp; ML</button>
+                <button type="button" class="lens-btn" data-lens="cs" role="tab" aria-selected="false">CS &amp; Leadership</button>
+              </div>
+            </div>
+
+            <div class="lens-grid" id="lensHighlights"></div>
+
+            <p class="panel-body-txt">
+              Whether architecting decoupled SQL Server repositories in C#, optimizing 2D matrix collision loops in C++, or exploring self-attention in Transformers, I focus on clean code boundaries and disciplined delivery.
+            </p>
+
+            <div class="btn-group">
+              <a href="resume.pdf" download="Tashfique_Mahbub_Jaami_Resume.pdf" class="btn-lush btn-sm">
+                <i class="fas fa-download"></i> Download CV (PDF)
+              </a>
+              <button type="button" class="btn-glass btn-sm" id="copyBriefBtn">
+                <i class="fas fa-clipboard-check"></i> Copy Recruiter Summary
+              </button>
+            </div>
+          </article>
+
+          <!-- INTRO VIDEO FACADE CARD (SPAN 5) -->
+          <article class="glass-panel span-5 video-bento">
+            <span class="eyebrow-txt">Video Introduction</span>
+            <h3>Meet Me in 60 Seconds</h3>
+            <div class="yt-facade-box" id="ytFacadeBox">
+              <button type="button" class="yt-facade-btn" id="ytPlayBtn" data-vid="p5RU6qcqGo8" aria-label="Play Introduction Video">
+                <img src="https://i.ytimg.com/vi/p5RU6qcqGo8/hqdefault.jpg" alt="Introduction Video Thumbnail" loading="lazy" decoding="async">
+                <span class="yt-play-chip"><i class="fas fa-play"></i> Play Intro</span>
+              </button>
+            </div>
+            <p class="micro-note">Spoken Languages: <strong>Bengali</strong> (Native) &middot; <strong>English</strong> (Fluent) &middot; <strong>Japanese</strong> (Learning)</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 3: SELECTED ENGINEERING WORK (ASYMMETRIC BENTO SHOWCASE)
+         =================================================================== -->
+    <section id="projects" class="chapter" data-shape-index="2">
+      <div class="shell">
+        <div class="chapter-head chapter-head-row">
           <div>
-            <span class="section-eyebrow">04 / Interactive Engineering Lab</span>
-            <h2 class="section-title">Live Architecture &amp; Developer Console</h2>
-            <p class="section-subtitle">Explore how I structure .NET backend systems or query my engineering profile directly via CLI.</p>
+            <span class="chapter-tag">02 / Selected Engineering Work</span>
+            <h2>Built with <span class="serif-italic">architecture</span> in mind.</h2>
           </div>
-          <button type="button" class="btn btn-primary btn-sm" id="simulateFlowBtn">
-            <i class="fas fa-play" aria-hidden="true"></i>
-            <span>Simulate Request Flow</span>
+
+          <div class="seg-control" role="tablist" aria-label="Filter projects">
+            <button type="button" class="proj-filter active" data-filter="all">All (5)</button>
+            <button type="button" class="proj-filter" data-filter="dotnet">.NET</button>
+            <button type="button" class="proj-filter" data-filter="aiml">AI / ML</button>
+            <button type="button" class="proj-filter" data-filter="systems">C++ &amp; Java</button>
+            <button type="button" class="proj-filter" data-filter="web">Web</button>
+          </div>
+        </div>
+
+        <div class="bento-12">
+          <!-- FLAGSHIP .NET PROJECT (SPAN 7) -->
+          <article class="glass-panel proj-bento span-7 work-card" data-cat="dotnet">
+            <div class="proj-cover">
+              <img src="assets/net.jpg" alt=".NET Management System" loading="lazy" decoding="async">
+              <span class="cover-badge">Flagship &middot; 2026</span>
+            </div>
+            <div class="proj-content">
+              <div class="pill-tags"><span>C#</span><span>.NET</span><span>SQL Server</span><span>3-Tier OOP</span></div>
+              <h3>.NET Management System</h3>
+              <p>Enterprise-patterned web management system decoupling presentation, domain services, and parameterized SQL Server repositories with role-based authentication and DTO validation.</p>
+              <div class="proj-actions">
+                <button type="button" class="btn-lush btn-sm case-btn" data-case="dotnet">Read Case Study</button>
+                <a href="https://github.com/TashfiqueMahbub" target="_blank" rel="noopener noreferrer" class="btn-glass btn-sm"><i class="fab fa-github"></i> GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- AI/ML ENGINE PROJECT (SPAN 5) -->
+          <article class="glass-panel proj-bento span-5 work-card" data-cat="aiml">
+            <div class="proj-cover proj-cover-prism">
+              <div class="prism-graphic" aria-hidden="true">
+                <i class="fas fa-diagram-project"></i>
+                <span>TF-IDF + OLS + K-Means</span>
+              </div>
+              <span class="cover-badge">Applied AI &middot; 2026</span>
+            </div>
+            <div class="proj-content">
+              <div class="pill-tags"><span>Python / JS</span><span>NLP Retrieval</span><span>Live ML</span></div>
+              <h3>NLP Role-Fit &amp; Live ML Engine</h3>
+              <p>Sub-2ms client-side NLP assistant, job-description skill alignment scorer, and interactive 2D regression &amp; clustering solver.</p>
+              <div class="proj-actions">
+                <button type="button" class="btn-glass btn-sm case-btn" data-case="aiml">Case Study</button>
+                <button type="button" class="btn-lush btn-sm open-note-btn" data-note="playground">Launch ML Lab</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3 COMPACT PROJECT CARDS (SPAN 4 EACH) -->
+          <article class="glass-panel proj-bento span-4 work-card" data-cat="systems">
+            <div class="proj-cover proj-cover-sm">
+              <img src="assets/football.jpg" alt="Football Manager Java" loading="lazy" decoding="async">
+              <span class="cover-badge">Java &middot; 2025</span>
+            </div>
+            <div class="proj-content">
+              <div class="pill-tags"><span>Java</span><span>OOP</span><span>Collections</span></div>
+              <h3>Football Manager System</h3>
+              <p>Object-oriented club simulation managing player analytics, roster transfers, and fast Collection queries.</p>
+              <div class="proj-actions">
+                <button type="button" class="btn-glass btn-sm case-btn" data-case="football">Details</button>
+                <a href="https://github.com/TashfiqueMahbub/Football-Manager-Java" target="_blank" rel="noopener noreferrer" class="txt-link">Source &nearr;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-panel proj-bento span-4 work-card" data-cat="systems">
+            <div class="proj-cover proj-cover-sm">
+              <img src="assets/pacman.jpg" alt="Pacman C++" loading="lazy" decoding="async">
+              <span class="cover-badge">C++ &middot; 2024</span>
+            </div>
+            <div class="proj-content">
+              <div class="pill-tags"><span>C++</span><span>2D Matrix</span><span>Ghost AI</span></div>
+              <h3>Pacman Arcade Engine</h3>
+              <p>Deterministic C++ arcade game featuring O(1) tile-matrix collision checks and autonomous ghost routing.</p>
+              <div class="proj-actions">
+                <button type="button" class="btn-glass btn-sm case-btn" data-case="pacman">Details</button>
+                <a href="https://github.com/TashfiqueMahbub/Pacmangame" target="_blank" rel="noopener noreferrer" class="txt-link">Source &nearr;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-panel proj-bento span-4 work-card" data-cat="web">
+            <div class="proj-cover proj-cover-sm">
+              <img src="assets/weather.jpg" alt="Weather Dashboard" loading="lazy" decoding="async">
+              <span class="cover-badge">REST &middot; 2024</span>
+            </div>
+            <div class="proj-content">
+              <div class="pill-tags"><span>JavaScript</span><span>REST API</span><span>Async</span></div>
+              <h3>Real-Time Weather App</h3>
+              <p>Live meteorological dashboard consuming REST weather feeds with clean async state and error recovery.</p>
+              <div class="proj-actions">
+                <button type="button" class="btn-glass btn-sm case-btn" data-case="weather">Details</button>
+                <a href="https://github.com/TashfiqueMahbub/Weather-Website" target="_blank" rel="noopener noreferrer" class="txt-link">Source &nearr;</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 4: AI & ML KNOWLEDGE VAULT (TEASER CARDS -> EXPAND ON CLICK!)
+         =================================================================== -->
+    <section id="ml-notes" class="chapter" data-shape-index="3">
+      <div class="shell">
+        <div class="chapter-head chapter-head-row">
+          <div>
+            <span class="chapter-tag">03 / Interactive AI &amp; ML Study Vault</span>
+            <h2>Machine Learning, <span class="serif-italic">distilled.</span></h2>
+            <p class="chapter-sub">Curated notes from my AI/ML study track — compact previews here to keep the portfolio clean; click any card to open the full visual note or interactive math lab.</p>
+          </div>
+          <button type="button" class="btn-lush btn-sm open-note-btn" data-note="playground">
+            <i class="fas fa-sliders"></i>
+            <span>Interactive 2D ML Lab</span>
           </button>
         </div>
 
-        <div class="lab-grid">
-          <!-- 1. INTERACTIVE 5-TIER .NET ARCHITECTURE SIMULATOR -->
-          <div class="arch-lab card-surface">
-            <div class="lab-panel-head">
-              <div class="lab-panel-title">
-                <span class="lab-dot" aria-hidden="true"></span>
-                <h3>.NET Layered Request Pipeline</h3>
-              </div>
-              <span class="mono-tag" id="flowStatusBadge">Idle &middot; Click any layer</span>
+        <div class="vault-grid-4">
+          <article class="glass-panel vault-card open-note-btn" data-note="spectrum" tabindex="0" role="button" aria-label="Open Data Science to Deep Learning Note">
+            <div class="vc-top">
+              <span class="vc-num">01</span>
+              <i class="fas fa-arrow-up-right-from-square vc-arrow"></i>
             </div>
+            <h3>Data Science &rarr; AI &rarr; ML &rarr; DL</h3>
+            <p>How EDA, feature engineering, classical ML, and deep foundation models nest together.</p>
+            <span class="vc-cta">View Full Note</span>
+          </article>
 
-            <div class="pipeline-track" id="pipelineTrack" role="tablist" aria-label=".NET Architecture Layers">
-              <button type="button" class="pipe-node active" data-layer="client" role="tab" aria-selected="true">
-                <span class="pipe-step">01</span>
-                <i class="fas fa-desktop" aria-hidden="true"></i>
-                <strong>Client UI</strong>
-                <small>HTTP Request</small>
-              </button>
-              <span class="pipe-connector" aria-hidden="true"><i class="fas fa-chevron-right"></i></span>
-
-              <button type="button" class="pipe-node" data-layer="auth" role="tab" aria-selected="false">
-                <span class="pipe-step">02</span>
-                <i class="fas fa-shield-halved" aria-hidden="true"></i>
-                <strong>Auth Guard</strong>
-                <small>Session / Role</small>
-              </button>
-              <span class="pipe-connector" aria-hidden="true"><i class="fas fa-chevron-right"></i></span>
-
-              <button type="button" class="pipe-node" data-layer="controller" role="tab" aria-selected="false">
-                <span class="pipe-step">03</span>
-                <i class="fas fa-route" aria-hidden="true"></i>
-                <strong>Controller</strong>
-                <small>DTO Validation</small>
-              </button>
-              <span class="pipe-connector" aria-hidden="true"><i class="fas fa-chevron-right"></i></span>
-
-              <button type="button" class="pipe-node" data-layer="service" role="tab" aria-selected="false">
-                <span class="pipe-step">04</span>
-                <i class="fas fa-gears" aria-hidden="true"></i>
-                <strong>Service Layer</strong>
-                <small>Business Rules</small>
-              </button>
-              <span class="pipe-connector" aria-hidden="true"><i class="fas fa-chevron-right"></i></span>
-
-              <button type="button" class="pipe-node" data-layer="database" role="tab" aria-selected="false">
-                <span class="pipe-step">05</span>
-                <i class="fas fa-database" aria-hidden="true"></i>
-                <strong>SQL Server</strong>
-                <small>Parameterized</small>
-              </button>
+          <article class="glass-panel vault-card open-note-btn" data-note="paradigms" tabindex="0" role="button" aria-label="Open 3 Learning Paradigms Note">
+            <div class="vc-top">
+              <span class="vc-num">02</span>
+              <i class="fas fa-arrow-up-right-from-square vc-arrow"></i>
             </div>
+            <h3>Supervised, Unsupervised &amp; RL</h3>
+            <p>Labeled loss minimization, unlabeled clustering/PCA, and reward-driven RL policies.</p>
+            <span class="vc-cta">View Full Note</span>
+          </article>
 
-            <div class="code-inspector">
-              <div class="code-inspector-bar">
-                <span id="inspectorFile">ClientRequest.js</span>
-                <span class="inspector-meta" id="inspectorLatency">Latency: ~4ms</span>
-              </div>
-              <pre><code id="inspectorCode"></code></pre>
-              <p class="inspector-note" id="inspectorNote"></p>
+          <article class="glass-panel vault-card open-note-btn" data-note="transformers" tabindex="0" role="button" aria-label="Open Neural Networks and Transformers Note">
+            <div class="vc-top">
+              <span class="vc-num">03</span>
+              <i class="fas fa-arrow-up-right-from-square vc-arrow"></i>
             </div>
-          </div>
+            <h3>Neural Nets &amp; Transformers</h3>
+            <p>ReLU, Backpropagation, CNN/RNN, and how Q&middot;K&middot;V Self-Attention powers modern LLMs.</p>
+            <span class="vc-cta">View Full Note</span>
+          </article>
 
-          <!-- 2. INTERACTIVE DEVELOPER CONSOLE -->
-          <div class="cli-lab card-surface">
-            <div class="lab-panel-head">
-              <div class="cli-dots" aria-hidden="true">
-                <span></span><span></span><span></span>
-              </div>
-              <span class="cli-title">jaami@portfolio: ~</span>
-              <button type="button" class="mini-cli-clear" id="cliClearBtn" title="Clear terminal">Clear</button>
+          <article class="glass-panel vault-card open-note-btn" data-note="algorithms" tabindex="0" role="button" aria-label="Open 9 Essential ML Algorithms Atlas">
+            <div class="vc-top">
+              <span class="vc-num">04</span>
+              <i class="fas fa-arrow-up-right-from-square vc-arrow"></i>
             </div>
-
-            <div class="cli-output" id="cliOutput" aria-live="polite"></div>
-
-            <div class="cli-chips" aria-label="Quick CLI commands">
-              <button type="button" class="cli-chip" data-cmd="whoami">whoami</button>
-              <button type="button" class="cli-chip" data-cmd="ai">ai</button>
-              <button type="button" class="cli-chip" data-cmd="stack">stack</button>
-              <button type="button" class="cli-chip" data-cmd="projects">projects</button>
-              <button type="button" class="cli-chip" data-cmd="education">education</button>
-              <button type="button" class="cli-chip" data-cmd="contact">contact</button>
-              <button type="button" class="cli-chip" data-cmd="help">help</button>
-            </div>
-
-            <form class="cli-input-row" id="cliForm" autocomplete="off">
-              <label for="cliInput" class="cli-prompt" aria-label="Terminal command">jaami@dev:~$</label>
-              <input type="text" id="cliInput" placeholder="Type a command (e.g. help, stack)..." spellcheck="false">
-            </form>
-          </div>
-        </div>
-
-        <!-- 5-TAB INTERACTIVE ENGINEERING WORKBENCH -->
-        <div class="workbench-shell" id="mlPlayground">
-          <div class="workbench-tabs" role="tablist" aria-label="Interactive Engineering Simulators">
-            <button type="button" class="wb-tab active" data-wb-tab="ml" role="tab" aria-selected="true">
-              <i class="fas fa-chart-line" aria-hidden="true"></i> 2D ML Inference
-            </button>
-            <button type="button" class="wb-tab" data-wb-tab="mlp" role="tab" aria-selected="false">
-              <i class="fas fa-network-wired" aria-hidden="true"></i> Neural Network (MLP)
-            </button>
-            <button type="button" class="wb-tab" data-wb-tab="sql" role="tab" aria-selected="false">
-              <i class="fas fa-database" aria-hidden="true"></i> SQL Schema &amp; Queries
-            </button>
-            <button type="button" class="wb-tab" data-wb-tab="path" role="tab" aria-selected="false">
-              <i class="fas fa-ghost" aria-hidden="true"></i> A* vs BFS Pathfinding
-            </button>
-            <button type="button" class="wb-tab" data-wb-tab="diff" role="tab" aria-selected="false">
-              <i class="fas fa-code-compare" aria-hidden="true"></i> .NET Code Diff
-            </button>
-          </div>
-
-          <!-- PANE 1: 2D LIVE MACHINE LEARNING PLAYGROUND -->
-          <div class="wb-pane" data-wb-pane="ml">
-            <div class="ml-lab card-surface">
-              <div class="lab-panel-head ml-panel-head">
-                <div class="lab-panel-title">
-                  <span class="lab-dot" aria-hidden="true"></span>
-                  <h3>Interactive Machine Learning Inference Sandbox</h3>
-                </div>
-                <div class="ml-controls">
-                  <div class="ml-mode-switch" role="tablist" aria-label="Machine Learning Algorithm">
-                    <button type="button" class="ml-mode-btn active" data-ml-mode="regression" role="tab" aria-selected="true">Linear Regression (GD)</button>
-                    <button type="button" class="ml-mode-btn" data-ml-mode="kmeans" role="tab" aria-selected="false">K-Means (k=3)</button>
-                  </div>
-                  <button type="button" class="btn btn-outline btn-sm" id="mlSeedBtn">Randomize</button>
-                  <button type="button" class="btn btn-ghost btn-sm" id="mlClearBtn">Clear</button>
-                </div>
-              </div>
-
-              <div class="ml-stage-grid">
-                <div class="ml-canvas-box">
-                  <canvas id="mlSandboxCanvas" width="640" height="320" aria-label="Interactive 2D Machine Learning Feature Space — click or tap to plot data points"></canvas>
-                  <span class="ml-canvas-hint"><i class="fas fa-hand-pointer" aria-hidden="true"></i> Click or tap anywhere to add data points</span>
-                </div>
-
-                <div class="ml-telemetry">
-                  <span class="mono-tag" id="mlAlgoTag">Supervised &middot; Linear Regression</span>
-                  <h4 id="mlModelTitle">Real-Time Ordinary Least Squares &amp; Residuals</h4>
-                  <p id="mlModelDesc">Fits a continuous predictive line y = wx + b across your 2D feature space, updating parameters and R&sup2; goodness-of-fit instantaneously.</p>
-
-                  <div class="ml-metrics-grid">
-                    <div class="ml-metric">
-                      <span class="ml-metric-lbl" id="mlMetric1Lbl">Model Equation</span>
-                      <span class="ml-metric-val" id="mlMetric1Val">y = 0.00x + 0.00</span>
-                    </div>
-                    <div class="ml-metric">
-                      <span class="ml-metric-lbl" id="mlMetric2Lbl">R&sup2; / Fit Score</span>
-                      <span class="ml-metric-val" id="mlMetric2Val">0.000</span>
-                    </div>
-                    <div class="ml-metric">
-                      <span class="ml-metric-lbl" id="mlMetric3Lbl">MSE Loss</span>
-                      <span class="ml-metric-val" id="mlMetric3Val">0.0000</span>
-                    </div>
-                    <div class="ml-metric">
-                      <span class="ml-metric-lbl">Sample Count (N)</span>
-                      <span class="ml-metric-val" id="mlSampleCount">0</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- PANE 2: INTERACTIVE NEURAL NETWORK FORWARD-PASS VISUALIZER -->
-          <div class="wb-pane" data-wb-pane="mlp" hidden>
-            <div class="ml-lab card-surface">
-              <div class="lab-panel-head ml-panel-head">
-                <div class="lab-panel-title">
-                  <span class="lab-dot" aria-hidden="true"></span>
-                  <h3>3-Layer Perceptron Forward-Pass Visualizer (ReLU &rarr; Sigmoid)</h3>
-                </div>
-                <button type="button" class="btn btn-outline btn-sm" id="mlpRandomWeightsBtn">Randomize Weights</button>
-              </div>
-              <div class="ml-stage-grid">
-                <div class="ml-canvas-box">
-                  <canvas id="mlpCanvas" width="640" height="320" aria-label="Neural Network Forward Propagation Graph"></canvas>
-                  <span class="ml-canvas-hint">Edge opacity &amp; thickness scale with live synaptic activation (w &middot; a)</span>
-                </div>
-                <div class="ml-telemetry">
-                  <span class="mono-tag">Feed-Forward MLP &middot; [3 &rarr; 4 &rarr; 1]</span>
-                  <h4>Adjust Input Feature Vector</h4>
-                  <div class="mlp-sliders">
-                    <label class="mlp-slider-row">
-                      <span>x&#8321; (Technical Match) <strong id="mlpVal1">0.80</strong></span>
-                      <input type="range" id="mlpIn1" min="-1" max="1" step="0.05" value="0.80">
-                    </label>
-                    <label class="mlp-slider-row">
-                      <span>x&#8322; (Architecture Depth) <strong id="mlpVal2">0.65</strong></span>
-                      <input type="range" id="mlpIn2" min="-1" max="1" step="0.05" value="0.65">
-                    </label>
-                    <label class="mlp-slider-row">
-                      <span>x&#8323; (Complexity Noise) <strong id="mlpVal3">-0.25</strong></span>
-                      <input type="range" id="mlpIn3" min="-1" max="1" step="0.05" value="-0.25">
-                    </label>
-                  </div>
-                  <div class="ml-metrics-grid">
-                    <div class="ml-metric">
-                      <span class="ml-metric-lbl">Sigmoid Output &sigma;(z)</span>
-                      <span class="ml-metric-val" id="mlpOutProb">0.000</span>
-                    </div>
-                    <div class="ml-metric">
-                      <span class="ml-metric-lbl">Predicted Class</span>
-                      <span class="ml-metric-val" id="mlpOutClass">Positive (1)</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- PANE 3: INTERACTIVE SQL QUERY & SCHEMA EXPLORER -->
-          <div class="wb-pane" data-wb-pane="sql" hidden>
-            <div class="sql-lab card-surface">
-              <div class="lab-panel-head ml-panel-head">
-                <div class="lab-panel-title">
-                  <span class="lab-dot" aria-hidden="true"></span>
-                  <h3>.NET Management System &mdash; SQL Server Schema &amp; Query Runner</h3>
-                </div>
-                <div class="sql-preset-bar">
-                  <button type="button" class="sql-preset-btn active" data-sql="join">JOIN Users &amp; Roles</button>
-                  <button type="button" class="sql-preset-btn" data-sql="agg">GROUP BY Status KPI</button>
-                  <button type="button" class="sql-preset-btn" data-sql="param">Parameterized Filter</button>
-                </div>
-              </div>
-              <div class="sql-erd-strip" aria-label="Normalized Relational Schema">
-                <span class="erd-box"><strong>dbo.Roles</strong> (RoleId PK, Name)</span>
-                <span class="erd-rel">1 &mdash;&mdash; *</span>
-                <span class="erd-box"><strong>dbo.Users</strong> (UserId PK, RoleId FK, Email)</span>
-                <span class="erd-rel">1 &mdash;&mdash; *</span>
-                <span class="erd-box"><strong>dbo.Records</strong> (RecordId PK, OwnerId FK, Status, CreatedUtc)</span>
-              </div>
-              <div class="sql-body-grid">
-                <div class="sql-query-pane">
-                  <div class="code-inspector-bar">
-                    <span id="sqlQueryTitle">ReadOnlyQuery.sql</span>
-                    <span class="inspector-meta" id="sqlPlanMeta">Index Seek &middot; 1.2ms</span>
-                  </div>
-                  <pre><code id="sqlCodeDisplay"></code></pre>
-                </div>
-                <div class="sql-result-pane">
-                  <div class="sql-result-head">
-                    <span>Result Set</span>
-                    <span class="mono-tag" id="sqlRowCount">3 rows</span>
-                  </div>
-                  <div class="sql-table-wrap" id="sqlTableWrap"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- PANE 4: A* VS BFS PATHFINDING GRID (C++ PACMAN ROUTING) -->
-          <div class="wb-pane" data-wb-pane="path" hidden>
-            <div class="path-lab card-surface">
-              <div class="lab-panel-head ml-panel-head">
-                <div class="lab-panel-title">
-                  <span class="lab-dot" aria-hidden="true"></span>
-                  <h3>Ghost AI Pathfinding Visualizer (A* Heuristic vs. BFS)</h3>
-                </div>
-                <div class="ml-controls">
-                  <div class="ml-mode-switch" role="tablist" aria-label="Pathfinding Algorithm">
-                    <button type="button" class="path-algo-btn active" data-path-algo="astar">A* Search</button>
-                    <button type="button" class="path-algo-btn" data-path-algo="bfs">BFS Flood</button>
-                  </div>
-                  <button type="button" class="btn btn-primary btn-sm" id="runPathBtn"><i class="fas fa-play" aria-hidden="true"></i> Run</button>
-                  <button type="button" class="btn btn-outline btn-sm" id="mazePathBtn">Random Maze</button>
-                  <button type="button" class="btn btn-ghost btn-sm" id="clearPathBtn">Clear Walls</button>
-                </div>
-              </div>
-              <div class="path-stage">
-                <div class="path-grid" id="pathGrid" aria-label="Interactive Maze Grid — click cells to toggle walls"></div>
-                <div class="path-stats-bar">
-                  <span><i class="fas fa-circle" style="color:#22c55e"></i> Start</span>
-                  <span><i class="fas fa-circle" style="color:#ef4444"></i> Target</span>
-                  <span><i class="fas fa-square" style="color:#38bdf8"></i> Shortest Path: <strong id="pathLenVal">--</strong></span>
-                  <span>Nodes Explored: <strong id="pathVisitedVal">--</strong></span>
-                  <span class="path-tip">Tap/drag cells to draw walls</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- PANE 5: COUPLED VS LAYERED CODE DIFF SLIDER -->
-          <div class="wb-pane" data-wb-pane="diff" hidden>
-            <div class="diff-lab card-surface">
-              <div class="lab-panel-head">
-                <div class="lab-panel-title">
-                  <span class="lab-dot" aria-hidden="true"></span>
-                  <h3>Code Craft Comparison &mdash; Drag to Inspect</h3>
-                </div>
-                <span class="mono-tag">Coupled Legacy vs. Layered .NET</span>
-              </div>
-
-              <div class="diff-stage" id="diffStage">
-                <div class="diff-pane diff-pane-after">
-                  <span class="diff-badge diff-badge-good"><i class="fas fa-check-circle" aria-hidden="true"></i> Jaami's Layered .NET</span>
-                  <pre><code>// Clean DI + Parameterized Repository + DTO Validation
-[Authorize(Roles = "Admin")]
-[HttpPost("records")]
-public async Task&lt;IActionResult&gt; Create(CreateRecordDto dto)
-{
-    if (!ModelState.IsValid) return BadRequest(ModelState);
-
-    var result = await _recordService.CreateAsync(dto);
-    return CreatedAtAction(nameof(Get), new { id = result.Id }, result);
-}
-
-// Repository: SQL-Injection Safe &amp; Unit Testable
-await conn.ExecuteAsync(
-    "INSERT INTO Records(Title, OwnerId) VALUES (@Title, @OwnerId)",
-    new { dto.Title, OwnerId = userId }
-);</code></pre>
-                </div>
-
-                <div class="diff-pane diff-pane-before" id="diffBeforePane">
-                  <span class="diff-badge diff-badge-bad"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> Coupled Legacy Code</span>
-                  <pre><code>// Unvalidated input + raw SQL string concat in UI handler
-protected void SubmitBtn_Click(object sender, EventArgs e)
-{
-    var conn = new SqlConnection("Server=.;Trusted_Connection=True;");
-    conn.Open();
-
-    // Vulnerable to SQL injection &amp; impossible to unit test
-    string sql = "INSERT INTO Records VALUES ('" + txtTitle.Text + "')";
-    var cmd = new SqlCommand(sql, conn);
-    cmd.ExecuteNonQuery();
-
-    lblMsg.Text = "Saved!"; // UI, Auth &amp; DB tightly coupled
-}</code></pre>
-                </div>
-
-                <div class="diff-handle" id="diffHandle" role="slider" tabindex="0" aria-label="Compare legacy code versus clean layered .NET code" aria-valuemin="5" aria-valuemax="95" aria-valuenow="48">
-                  <div class="diff-handle-line"></div>
-                  <div class="diff-handle-knob"><i class="fas fa-arrows-left-right" aria-hidden="true"></i></div>
-                </div>
-              </div>
-            </div>
-          </div>
+            <h3>9 Essential ML Algorithms</h3>
+            <p>Regression, Random Forest, SVM, XGBoost, k-NN, K-Means, DBSCAN, PCA, DQN &amp; PPO.</p>
+            <span class="vc-cta">Explore All 9</span>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- EDUCATION -->
-    <section id="education" class="section reveal">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">05 / Academics</span>
-          <h2 class="section-title">Education</h2>
-          <p class="section-subtitle">Consistent academic excellence across secondary, higher secondary, and undergraduate studies.</p>
+    <!-- ===================================================================
+         SECTION 5: SKILLS, EDUCATION (DOUBLE GPA 5.00), LEADERSHIP & REVIEW
+         =================================================================== -->
+    <section id="journey" class="chapter" data-shape-index="4">
+      <div class="shell">
+        <div class="chapter-head">
+          <span class="chapter-tag">04 / Capabilities &amp; Academic Track</span>
+          <h2>Stack, <span class="serif-italic">scholarship</span> &amp; leadership.</h2>
         </div>
 
-        <div class="edu-grid">
-          <article class="edu-card card-surface">
-            <div class="edu-media">
-              <img src="assets/aiub.jpg" alt="American International University-Bangladesh campus" width="600" height="360" loading="lazy">
-              <span class="edu-period">2024 &ndash; Present</span>
+        <!-- CLEAN SKILL MATRIX RIBBON -->
+        <div class="glass-panel skill-matrix-panel">
+          <div class="skill-col">
+            <span class="eyebrow-txt">Backend &amp; Core</span>
+            <div class="pill-tags">
+              <span>C# / .NET</span><span>SQL Server</span><span>Python</span><span>C++</span><span>Java</span><span>JavaScript (ES6+)</span><span>HTML5 / CSS3</span>
             </div>
-            <div class="edu-body">
-              <span class="edu-credential">Expected Graduation: 2028</span>
+          </div>
+          <div class="skill-col">
+            <span class="eyebrow-txt">AI &amp; Data Science</span>
+            <div class="pill-tags">
+              <span>Supervised &amp; Unsupervised ML</span><span>NLP &amp; TF-IDF</span><span>Neural Nets &amp; Transformers</span><span>Scikit-learn</span><span>NumPy</span><span>ML.NET</span>
+            </div>
+          </div>
+          <div class="skill-col">
+            <span class="eyebrow-txt">Architecture &amp; Tools</span>
+            <div class="pill-tags">
+              <span>Data Structures &amp; Algorithms</span><span>OOP</span><span>3-Tier Layered Design</span><span>REST APIs</span><span>Git &amp; GitHub</span><span>Visual Studio</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 EDUCATION CARDS -->
+        <div class="edu-trio">
+          <article class="glass-panel edu-card">
+            <img src="assets/aiub.jpg" alt="AIUB Campus" loading="lazy" decoding="async">
+            <div class="edu-card-body">
+              <span class="eyebrow-txt">2024 &ndash; Present (Exp. 2028)</span>
               <h3>BSc in Computer Science &amp; Engineering</h3>
-              <p class="edu-school"><i class="fas fa-university" aria-hidden="true"></i> American International University-Bangladesh (AIUB)</p>
+              <p>American International University-Bangladesh (AIUB)</p>
             </div>
           </article>
 
-          <article class="edu-card card-surface">
-            <div class="edu-media">
-              <img src="assets/bafsd.jpg" alt="BAF Shaheen College Dhaka" width="600" height="360" loading="lazy">
-              <span class="edu-period">Batch of 2023</span>
-            </div>
-            <div class="edu-body">
-              <span class="edu-credential edu-credential-accent">GPA 5.00 / 5.00</span>
+          <article class="glass-panel edu-card">
+            <img src="assets/bafsd.jpg" alt="BAF Shaheen College" loading="lazy" decoding="async">
+            <div class="edu-card-body">
+              <span class="eyebrow-txt">2023 &middot; GPA 5.00 / 5.00</span>
               <h3>Higher Secondary Certificate (H.S.C)</h3>
-              <p class="edu-school"><i class="fas fa-school" aria-hidden="true"></i> BAF Shaheen College, Dhaka</p>
+              <p>BAF Shaheen College, Dhaka</p>
             </div>
           </article>
 
-          <article class="edu-card card-surface">
-            <div class="edu-media">
-              <img src="assets/acps.jpg" alt="Adamjee Cantonment Public School" width="600" height="360" loading="lazy">
-              <span class="edu-period">Batch of 2021</span>
-            </div>
-            <div class="edu-body">
-              <span class="edu-credential edu-credential-accent">GPA 5.00 / 5.00</span>
+          <article class="glass-panel edu-card">
+            <img src="assets/acps.jpg" alt="Adamjee Cantonment Public School" loading="lazy" decoding="async">
+            <div class="edu-card-body">
+              <span class="eyebrow-txt">2021 &middot; GPA 5.00 / 5.00</span>
               <h3>Secondary School Certificate (S.S.C)</h3>
-              <p class="edu-school"><i class="fas fa-school" aria-hidden="true"></i> Adamjee Cantonment Public School</p>
+              <p>Adamjee Cantonment Public School</p>
             </div>
           </article>
         </div>
 
-        <!-- SCROLL-DRAWING MILESTONE TIMELINE -->
-        <div class="journey-timeline" id="journeyTimeline">
-          <div class="timeline-spine" aria-hidden="true">
-            <div class="timeline-spine-fill" id="timelineSpineFill"></div>
-          </div>
-          <div class="timeline-items">
-            <div class="timeline-item">
-              <span class="timeline-node" aria-hidden="true"></span>
-              <span class="timeline-year">2019 &ndash; Present</span>
-              <h4>Executive Member &mdash; Purnota Foundation</h4>
-              <p>Long-term community initiatives, social outreach, and organizational coordination.</p>
+        <!-- LEADERSHIP + ENDORSEMENT -->
+        <div class="bento-12 top-gap">
+          <article class="glass-panel span-7">
+            <span class="eyebrow-txt">Civic &amp; Organizational Track</span>
+            <h3>Leadership &amp; Extra-Curriculars</h3>
+            <ul class="milestone-list">
+              <li><strong>Executive Member</strong> &mdash; Purnota Foundation (2019 &ndash; Present)</li>
+              <li><strong>Founding Member</strong> &mdash; Adamjee School English Debating Club (2020)</li>
+              <li><strong>Director of Public Relations</strong> &mdash; Divine Youth Global MUN (2021)</li>
+              <li><strong>Director of Marketing</strong> &mdash; EMUNGA (2021)</li>
+              <li><strong>Deputy Head of Academics</strong> &mdash; Council of War MUN (2020)</li>
+            </ul>
+          </article>
+
+          <figure class="glass-panel span-5 endorsement-card">
+            <span class="eyebrow-txt">Client Feedback</span>
+            <div class="star-strip" aria-label="5 out of 5 stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
             </div>
-            <div class="timeline-item">
-              <span class="timeline-node" aria-hidden="true"></span>
-              <span class="timeline-year">2020 &ndash; 2021</span>
-              <h4>Debating Club Founder &amp; MUN Leadership</h4>
-              <p>Co-founded Adamjee School English Debating Club; served as Director of PR (GMUN '21) &amp; Director of Marketing (EMUNGA '21).</p>
-            </div>
-            <div class="timeline-item">
-              <span class="timeline-node" aria-hidden="true"></span>
-              <span class="timeline-year">2021 &amp; 2023</span>
-              <h4>Perfect GPA 5.00 in S.S.C &amp; H.S.C</h4>
-              <p>Graduated with top academic distinction from Adamjee Cantonment Public School and BAF Shaheen College, Dhaka.</p>
-            </div>
-            <div class="timeline-item">
-              <span class="timeline-node" aria-hidden="true"></span>
-              <span class="timeline-year">2024 &ndash; Present</span>
-              <h4>BSc in Computer Science &amp; Engineering (AIUB)</h4>
-              <p>Built C++ arcade physics, Java OOP systems, REST dashboards, and a full layered C#/.NET SQL Server application.</p>
-            </div>
-          </div>
+            <blockquote>
+              &ldquo;Delivered early with remarkably clean code. A true professional who understands requirements quickly and executes with discipline.&rdquo;
+            </blockquote>
+            <figcaption>
+              <img src="assets/review1.jpg" alt="Prince Shahir" width="46" height="46" loading="lazy">
+              <div><strong>Prince Shahir</strong><span>Project Client</span></div>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
-    <!-- LEADERSHIP & EXTRA CURRICULARS -->
-    <section id="leadership" class="section section-alt reveal">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">06 / Community &amp; Leadership</span>
-          <h2 class="section-title">Leadership &amp; Extra-Curriculars</h2>
-          <p class="section-subtitle">Long-term civic service, organizational management, and public speaking.</p>
+    <!-- ===================================================================
+         SECTION 6: CONTACT & FOOTER
+         =================================================================== -->
+    <section id="contact" class="chapter chapter-last" data-shape-index="5">
+      <div class="shell">
+        <div class="chapter-head">
+          <span class="chapter-tag">05 / Get In Touch</span>
+          <h2>Let's start a <span class="serif-italic">conversation.</span></h2>
         </div>
 
-        <div class="leadership-grid">
-          <article class="leadership-card card-surface">
-            <div class="leadership-media leadership-media-contain">
-              <img src="assets/purnota.jpg" alt="Purnota Foundation" width="500" height="300" loading="lazy">
-              <span class="leadership-tag">Social Impact</span>
-            </div>
-            <div class="leadership-body">
-              <h3>Social Services</h3>
-              <ul class="role-list">
-                <li>
-                  <span class="role-title">Executive Member</span>
-                  <span class="role-org">Purnota Foundation &middot; 2019 &ndash; Present</span>
-                </li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="leadership-card card-surface">
-            <div class="leadership-media">
-              <img src="assets/mun.jpg" alt="Model United Nations Conferences" width="500" height="300" loading="lazy">
-              <span class="leadership-tag">Debate &amp; MUN</span>
-            </div>
-            <div class="leadership-body">
-              <h3>MUN &amp; Debating</h3>
-              <ul class="role-list">
-                <li>
-                  <span class="role-title">Founding Member</span>
-                  <span class="role-org">Adamjee School English Debating Club &middot; 2020</span>
-                </li>
-                <li>
-                  <span class="role-title">Delegate (Offline)</span>
-                  <span class="role-org">BUPIMUN 2019 &amp; BITMUN 2019</span>
-                </li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="leadership-card card-surface">
-            <div class="leadership-media">
-              <img src="assets/leadership.jpg" alt="Executive Leadership and PR Roles" width="500" height="300" loading="lazy">
-              <span class="leadership-tag">Executive Roles</span>
-            </div>
-            <div class="leadership-body">
-              <h3>Leadership, Academics &amp; PR</h3>
-              <ul class="role-list">
-                <li>
-                  <span class="role-title">Director of Public Relations</span>
-                  <span class="role-org">Divine Youth Global MUN '21</span>
-                </li>
-                <li>
-                  <span class="role-title">Director of Marketing</span>
-                  <span class="role-org">EMUNGA '21</span>
-                </li>
-                <li>
-                  <span class="role-title">Secretariat Board Member (PR)</span>
-                  <span class="role-org">Divine Youth Global MUN '20</span>
-                </li>
-                <li>
-                  <span class="role-title">Deputy Head of Academics</span>
-                  <span class="role-org">Council of War MUN '20</span>
-                </li>
-              </ul>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ENGINEERING NOTES (TECHNICAL MICRO-BLOG) -->
-    <section id="notes" class="section reveal">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">07 / Engineering Notes</span>
-          <h2 class="section-title">Technical Write-Ups &amp; Architecture Briefs</h2>
-          <p class="section-subtitle">Concise engineering notes on .NET backend design, zero-dependency ML/NLP, and algorithmic game systems.</p>
-        </div>
-
-        <div class="notes-grid">
-          <article class="note-card card-surface">
-            <div class="note-meta">
-              <span class="mono-tag">.NET &amp; SQL</span>
-              <span class="note-read-time"><i class="far fa-clock" aria-hidden="true"></i> 3 min read</span>
-            </div>
-            <h3>Why Layered Repositories &amp; Parameterized SQL Matter in .NET</h3>
-            <p>How decoupling controllers, domain services, and SQL Server data access eliminates injection vectors and keeps business rules testable.</p>
-            <button type="button" class="text-link note-open-btn" data-note="dotnet-arch">
-              Read Article <i class="fas fa-arrow-right" aria-hidden="true"></i>
-            </button>
-          </article>
-
-          <article class="note-card card-surface">
-            <div class="note-meta">
-              <span class="mono-tag">AI / ML &amp; NLP</span>
-              <span class="note-read-time"><i class="far fa-clock" aria-hidden="true"></i> 4 min read</span>
-            </div>
-            <h3>Client-Side TF-IDF Retrieval &amp; Zero-Latency ML Inference</h3>
-            <p>Designing lightweight tokenization, weighted keyword scoring, and real-time OLS/K-Means inference directly in the browser without external API bottlenecks.</p>
-            <button type="button" class="text-link note-open-btn" data-note="client-ml">
-              Read Article <i class="fas fa-arrow-right" aria-hidden="true"></i>
-            </button>
-          </article>
-
-          <article class="note-card card-surface">
-            <div class="note-meta">
-              <span class="mono-tag">C++ &amp; Algorithms</span>
-              <span class="note-read-time"><i class="far fa-clock" aria-hidden="true"></i> 3 min read</span>
-            </div>
-            <h3>Deterministic Grid Collision &amp; A* Ghost Routing in C++</h3>
-            <p>Comparing Manhattan-heuristic A* against Breadth-First Search on 2D tile matrices for responsive arcade entity navigation.</p>
-            <button type="button" class="text-link note-open-btn" data-note="cpp-astar">
-              Read Article <i class="fas fa-arrow-right" aria-hidden="true"></i>
-            </button>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ENDORSEMENT (SINGLE SPOTLIGHT LAYOUT) -->
-    <section id="endorsement" class="section section-alt reveal">
-      <div class="container">
-        <div class="section-header section-header-center">
-          <span class="section-eyebrow">08 / Endorsement</span>
-          <h2 class="section-title">Client Feedback</h2>
-        </div>
-
-        <figure class="endorsement-spotlight card-surface">
-          <div class="endorsement-stars" aria-label="5 out of 5 stars">
-            <i class="fas fa-star" aria-hidden="true"></i>
-            <i class="fas fa-star" aria-hidden="true"></i>
-            <i class="fas fa-star" aria-hidden="true"></i>
-            <i class="fas fa-star" aria-hidden="true"></i>
-            <i class="fas fa-star" aria-hidden="true"></i>
-          </div>
-          <blockquote class="endorsement-quote">
-            &ldquo;Delivered early with remarkably clean code. A true professional who understands requirements quickly and executes with discipline.&rdquo;
-          </blockquote>
-          <figcaption class="endorsement-author">
-            <img src="assets/review1.jpg" alt="Prince Shahir" width="56" height="56" loading="lazy">
-            <div>
-              <strong>Prince Shahir</strong>
-              <span>Project Client</span>
-            </div>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact" class="section reveal">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">09 / Contact</span>
-          <h2 class="section-title">Start a Conversation</h2>
-          <p class="section-subtitle">Available for software engineering internships, .NET collaborations, and technical discussions.</p>
-        </div>
-
-        <div class="contact-layout card-surface">
-          <div class="contact-sidebar">
-            <h3>Direct Channels</h3>
-            <p>Prefer email or direct outreach? Reach out anytime—I typically respond within 24 hours.</p>
-
-            <div class="contact-channel-list">
-              <div class="contact-channel">
-                <span class="channel-icon"><i class="fas fa-envelope" aria-hidden="true"></i></span>
-                <div class="channel-body">
-                  <span class="channel-label">Email</span>
-                  <div class="channel-value-row">
-                    <a href="mailto:tashfique187@gmail.com" class="channel-link">tashfique187@gmail.com</a>
-                    <button type="button" class="mini-copy-btn copy-email-btn" data-copy="tashfique187@gmail.com" aria-label="Copy email address" title="Copy email">
-                      <i class="far fa-copy" aria-hidden="true"></i>
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="contact-channel">
-                <span class="channel-icon"><i class="fas fa-location-dot" aria-hidden="true"></i></span>
-                <div class="channel-body">
-                  <span class="channel-label">Location</span>
-                  <span class="channel-text">Dhaka, Bangladesh (UTC+6)</span>
-                </div>
-              </div>
-
-              <div class="contact-channel">
-                <span class="channel-icon"><i class="fas fa-briefcase" aria-hidden="true"></i></span>
-                <div class="channel-body">
-                  <span class="channel-label">Availability</span>
-                  <span class="channel-text">Internships &amp; Select Projects</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="social-row">
-              <a href="https://github.com/MightyMahbub" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub Profile" title="GitHub">
-                <i class="fab fa-github" aria-hidden="true"></i>
-              </a>
-              <!-- TODO: Replace href with your LinkedIn profile URL -->
-              <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn Profile" title="LinkedIn (Update URL)">
-                <i class="fab fa-linkedin-in" aria-hidden="true"></i>
-              </a>
-              <a href="https://www.facebook.com/tashfique.mahbub" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Facebook Profile" title="Facebook">
-                <i class="fab fa-facebook-f" aria-hidden="true"></i>
-              </a>
-            </div>
-          </div>
-
-          <div class="contact-form-wrap">
-            <form action="https://formspree.io/f/mqeddjlb" method="POST" class="contact-form" id="contactForm">
-              <div class="form-row">
-                <div class="field">
-                  <label for="senderName">Full Name</label>
-                  <input type="text" id="senderName" name="name" required autocomplete="name" placeholder="Jane Doe">
-                </div>
-                <div class="field">
-                  <label for="senderEmail">Email Address</label>
-                  <input type="email" id="senderEmail" name="email" required autocomplete="email" placeholder="jane@company.com">
-                </div>
-              </div>
-
-              <div class="field">
-                <label for="senderSubject">Subject</label>
-                <input type="text" id="senderSubject" name="subject" placeholder="Internship opportunity / Project inquiry">
-              </div>
-
-              <div class="field">
-                <label for="senderMessage">Message</label>
-                <textarea id="senderMessage" name="message" rows="5" required placeholder="Share details about the role, project scope, or timeline..."></textarea>
-              </div>
-
-              <div class="form-footer">
-                <button type="submit" class="btn btn-primary" id="submitBtn">
-                  <span>Send Message</span>
-                  <i class="fas fa-paper-plane" aria-hidden="true"></i>
+        <div class="bento-12">
+          <div class="span-5 contact-left">
+            <div class="glass-panel">
+              <span class="eyebrow-txt">Direct Email</span>
+              <a href="mailto:tashfique187@gmail.com" class="contact-email">tashfique187@gmail.com</a>
+              <div class="btn-group">
+                <button type="button" class="btn-lush btn-sm inline-copy-btn" data-copy="tashfique187@gmail.com">
+                  <i class="far fa-copy"></i> Copy Email
                 </button>
-                <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+                <button type="button" class="btn-glass btn-sm" id="openResumeContactBtn">
+                  <i class="fas fa-file-pdf"></i> Preview CV
+                </button>
               </div>
-            </form>
+            </div>
+
+            <div class="social-row-3">
+              <a href="https://github.com/TashfiqueMahbub" target="_blank" rel="noopener noreferrer" class="glass-panel soc-box">
+                <i class="fab fa-github"></i>
+                <strong>GitHub</strong>
+                <span>@TashfiqueMahbub</span>
+              </a>
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="glass-panel soc-box">
+                <i class="fab fa-linkedin-in"></i>
+                <strong>LinkedIn</strong>
+                <span>Connect</span>
+              </a>
+              <a href="https://www.facebook.com/tashfique.mahbub" target="_blank" rel="noopener noreferrer" class="glass-panel soc-box">
+                <i class="fab fa-facebook-f"></i>
+                <strong>Facebook</strong>
+                <span>Profile</span>
+              </a>
+            </div>
           </div>
+
+          <form action="https://formspree.io/f/mqeddjlb" method="POST" class="glass-panel span-7 studio-form" id="contactForm">
+            <h3>Send a Direct Message</h3>
+            <div class="form-split">
+              <label>
+                <span>Name</span>
+                <input type="text" name="name" required placeholder="Jane Doe">
+              </label>
+              <label>
+                <span>Email</span>
+                <input type="email" name="email" required placeholder="jane@company.com">
+              </label>
+            </div>
+            <label>
+              <span>Message</span>
+              <textarea name="message" rows="4" required placeholder="Tell me about the internship, role, or project..."></textarea>
+            </label>
+            <div class="btn-group">
+              <button type="submit" class="btn-lush" id="submitFormBtn">
+                <span>Send Message</span>
+                <i class="fas fa-paper-plane"></i>
+              </button>
+              <span id="formMsg" class="form-status" role="status"></span>
+            </div>
+          </form>
         </div>
+
+        <footer class="editorial-footer">
+          <span>&copy; 2026 <strong>Tashfique Mahbub Jaami</strong> &middot; Engineered in Dhaka, Bangladesh</span>
+          <a href="#home">Back to top &uarr;</a>
+        </footer>
       </div>
     </section>
+
   </main>
 
-  <!-- FOOTER -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <span class="brand-mark brand-mark-sm">JM</span>
-        <p>&copy; 2026 Tashfique Mahbub Jaami. All rights reserved.</p>
-      </div>
-
-      <div class="footer-actions">
-        <button type="button" class="footer-cmd-hint" id="footerCmdBtn">
-          Press <kbd>Ctrl</kbd> + <kbd>K</kbd> for quick navigation
-        </button>
-        <a href="#home" class="icon-btn" aria-label="Back to top" title="Back to top">
-          <i class="fas fa-arrow-up" aria-hidden="true"></i>
-        </a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- COMMAND PALETTE MODAL (Ctrl+K) -->
-  <div class="modal-backdrop" id="cmdModal" hidden role="dialog" aria-modal="true" aria-labelledby="cmdLabel">
-    <div class="cmd-dialog">
-      <div class="cmd-search-bar">
-        <i class="fas fa-search" aria-hidden="true"></i>
-        <input type="text" id="cmdInput" placeholder="Jump to section, copy email, toggle theme..." autocomplete="off" aria-label="Command palette search">
-        <kbd>Esc</kbd>
-      </div>
-      <div class="cmd-list" id="cmdList" role="listbox" aria-label="Available commands"></div>
-      <div class="cmd-footer">
-        <span id="cmdLabel">Quick Actions</span>
-        <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> Navigate &middot; <kbd>Enter</kbd> Select</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- PROJECT CASE STUDY DRAWER -->
-  <div class="drawer-backdrop" id="caseStudyBackdrop" hidden></div>
-  <aside class="case-drawer" id="caseStudyDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
-    <div class="case-drawer-header">
+  <!-- =====================================================================
+       ON-DEMAND SLIDE-OVER STUDY READER & LIVE ML PLAYGROUND DRAWER
+       ===================================================================== -->
+  <div class="modal-veil" id="noteDrawerBackdrop" hidden></div>
+  <aside class="study-drawer glass-panel" id="noteDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="noteDrawerTitle">
+    <div class="modal-top">
       <div>
-        <span class="section-eyebrow" id="drawerYear">Case Study</span>
-        <h3 id="drawerTitle">Project Title</h3>
+        <span class="eyebrow-txt" id="noteDrawerTag">AI &amp; ML Vault</span>
+        <h3 id="noteDrawerTitle">Study Note</h3>
       </div>
-      <div class="drawer-head-actions">
-        <button type="button" class="icon-btn" id="copyDeepLinkBtn" aria-label="Copy shareable link to this view" title="Copy Shareable Link">
-          <i class="fas fa-link" aria-hidden="true"></i>
-        </button>
-        <button type="button" class="icon-btn" id="closeCaseDrawer" aria-label="Close panel">
-          <i class="fas fa-times" aria-hidden="true"></i>
-        </button>
-      </div>
+      <button type="button" class="icon-pill" id="closeNoteDrawer" aria-label="Close reader"><i class="fas fa-times"></i></button>
     </div>
-    <div class="case-drawer-body" id="drawerBody"></div>
+
+    <div class="drawer-tabs" id="readerNavTabs">
+      <button type="button" data-note-switch="spectrum">01 Data &amp; AI</button>
+      <button type="button" data-note-switch="paradigms">02 Paradigms</button>
+      <button type="button" data-note-switch="transformers">03 DL &amp; Transformers</button>
+      <button type="button" data-note-switch="algorithms">04 9 Algorithms</button>
+      <button type="button" data-note-switch="playground">05 Live ML Lab</button>
+    </div>
+
+    <div class="drawer-content" id="noteDrawerBody"></div>
   </aside>
 
-  <!-- RESUME PREVIEW MODAL -->
-  <div class="modal-backdrop" id="resumeModal" hidden role="dialog" aria-modal="true" aria-labelledby="resumeModalTitle">
-    <div class="resume-dialog">
-      <div class="resume-dialog-header">
+  <!-- CASE STUDY MODAL -->
+  <div class="modal-veil" id="caseModal" hidden role="dialog" aria-modal="true" aria-labelledby="caseModalTitle">
+    <div class="glass-panel modal-dialog">
+      <div class="modal-top">
         <div>
-          <h3 id="resumeModalTitle">Resume — Tashfique Mahbub Jaami</h3>
-          <p>BSc CSE &middot; .NET &amp; AI/ML Developer</p>
+          <span class="eyebrow-txt" id="caseModalTag">Case Study</span>
+          <h3 id="caseModalTitle">Project</h3>
         </div>
-        <div class="resume-dialog-actions">
-          <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-            <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Open Tab
-          </a>
-          <a href="resume.pdf" download="Tashfique_Mahbub_Jaami_Resume.pdf" class="btn btn-primary btn-sm">
-            <i class="fas fa-download" aria-hidden="true"></i> Download
-          </a>
-          <button type="button" class="icon-btn" id="closeResumeModal" aria-label="Close resume preview">
-            <i class="fas fa-times" aria-hidden="true"></i>
-          </button>
+        <button type="button" class="icon-pill" id="closeCaseModal" aria-label="Close"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-prose" id="caseModalBody"></div>
+    </div>
+  </div>
+
+  <!-- LAZY RESUME PDF MODAL -->
+  <div class="modal-veil" id="resumeModal" hidden role="dialog" aria-modal="true" aria-labelledby="resumeTitle">
+    <div class="glass-panel modal-dialog modal-wide">
+      <div class="modal-top">
+        <div>
+          <span class="eyebrow-txt">Curriculum Vitae</span>
+          <h3 id="resumeTitle">Tashfique Mahbub Jaami</h3>
+        </div>
+        <div class="btn-group">
+          <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-glass btn-sm">Open Tab</a>
+          <a href="resume.pdf" download="Tashfique_Mahbub_Jaami_Resume.pdf" class="btn-lush btn-sm">Download PDF</a>
+          <button type="button" class="icon-pill" id="closeResumeModal" aria-label="Close"><i class="fas fa-times"></i></button>
         </div>
       </div>
-      <div class="resume-frame-wrap">
-        <iframe id="resumeIframe" data-src="resume.pdf" title="Tashfique Mahbub Jaami Resume PDF"></iframe>
+      <div class="pdf-container">
+        <iframe id="lazyResumeFrame" data-src="resume.pdf" title="Resume PDF"></iframe>
       </div>
     </div>
   </div>
 
-  <!-- FLOATING AI ASSISTANT TRIGGER & PANEL -->
-  <button type="button" class="ai-fab" id="aiFab" aria-label="Open AI Portfolio Assistant" aria-expanded="false" aria-controls="aiPanel">
-    <i class="fas fa-sparkles" aria-hidden="true"></i>
-    <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i>
-    <span>Ask AI</span>
-  </button>
-
-  <aside class="ai-panel" id="aiPanel" role="dialog" aria-modal="false" aria-labelledby="aiPanelTitle" hidden>
-    <div class="ai-panel-header">
-      <div class="ai-panel-brand">
-        <span class="ai-badge-icon"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i></span>
-        <div>
-          <h3 id="aiPanelTitle">Jaami AI Brief</h3>
-          <p>Client-side NLP &middot; Grounded in Resume</p>
-        </div>
+  <!-- AI ASSISTANT POPOVER (TRIGGERED FROM DOCK!) -->
+  <aside class="glass-panel ai-popover" id="aiDrawer" hidden role="dialog" aria-label="AI Assistant">
+    <div class="modal-top">
+      <div>
+        <strong>Jaami AI &amp; JD Matcher</strong>
+        <small class="micro-note">Ask about Jaami, ML, or test JD Fit</small>
       </div>
-      <button type="button" class="icon-btn" id="aiCloseBtn" aria-label="Close AI Assistant">
-        <i class="fas fa-times" aria-hidden="true"></i>
-      </button>
+      <button type="button" class="icon-pill" id="closeAiDrawer" aria-label="Close"><i class="fas fa-times"></i></button>
     </div>
-
-    <div class="ai-tabs" role="tablist" aria-label="AI Assistant Modes">
-      <button type="button" class="ai-tab active" data-ai-tab="chat" role="tab" aria-selected="true">
-        <i class="fas fa-comments" aria-hidden="true"></i> Ask AI
-      </button>
-      <button type="button" class="ai-tab" data-ai-tab="fit" role="tab" aria-selected="false">
-        <i class="fas fa-bullseye" aria-hidden="true"></i> JD Fit Analyzer
-      </button>
+    <div class="ai-tabs">
+      <button type="button" class="active" data-ai-view="chat">Ask AI</button>
+      <button type="button" data-ai-view="jdfit">JD Fit Scorer</button>
     </div>
-
-    <!-- TAB 1: SEMANTIC Q&A CHAT -->
-    <div class="ai-view" id="aiViewChat">
-      <div class="ai-messages" id="aiMessages" aria-live="polite"></div>
-
-      <div class="ai-quick-prompts" aria-label="Suggested Questions">
-        <button type="button" class="ai-prompt-chip" data-q="Why hire Jaami for a .NET role?">Why hire for .NET?</button>
-        <button type="button" class="ai-prompt-chip" data-q="Tell me about his AI and Machine Learning skills">AI &amp; ML skills</button>
-        <button type="button" class="ai-prompt-chip" data-q="Summarize his projects and tech stack">Projects &amp; stack</button>
-        <button type="button" class="ai-prompt-chip" data-q="What is his education and GPA?">Education &amp; GPA</button>
+    <div id="aiChatPane">
+      <div class="ai-log" id="aiLog" aria-live="polite"></div>
+      <div class="ai-chips">
+        <button type="button" data-ask="Why hire Jaami for .NET & AI/ML?">Why hire Jaami?</button>
+        <button type="button" data-ask="Explain Transformers simply">Transformers</button>
+        <button type="button" data-ask="Supervised vs Unsupervised vs RL?">3 Paradigms</button>
       </div>
-
-      <form class="ai-input-bar" id="aiChatForm" autocomplete="off">
-        <input type="text" id="aiChatInput" placeholder="Ask about skills, projects, GPA..." aria-label="Ask AI a question">
-        <button type="submit" class="btn btn-primary btn-sm" aria-label="Send question">
-          <i class="fas fa-paper-plane" aria-hidden="true"></i>
-        </button>
+      <form id="aiAskForm" class="ai-row" autocomplete="off">
+        <input type="text" id="aiAskInput" placeholder="Ask anything...">
+        <button type="submit" class="btn-lush btn-sm" aria-label="Send"><i class="fas fa-paper-plane"></i></button>
       </form>
     </div>
-
-    <!-- TAB 2: JOB DESCRIPTION FIT ANALYZER -->
-    <div class="ai-view" id="aiViewFit" hidden>
-      <div class="ai-fit-body">
-        <p class="ai-fit-intro">Paste a Job Description or load a sample role to run instant skill &amp; project alignment scoring.</p>
-        <div class="ai-sample-row">
-          <button type="button" class="ai-prompt-chip" data-sample="dotnet">Sample: .NET Intern JD</button>
-          <button type="button" class="ai-prompt-chip" data-sample="aiml">Sample: AI/ML Intern JD</button>
-          <button type="button" class="ai-prompt-chip" data-sample="swe">Sample: Junior SWE JD</button>
-        </div>
-        <textarea id="jdInput" rows="4" placeholder="Paste job requirements (e.g. C#, .NET, SQL Server, OOP, Git, REST APIs, problem solving)..."></textarea>
-        <button type="button" class="btn btn-primary btn-sm full-width" id="analyzeJdBtn">
-          <i class="fas fa-magnifying-glass-chart" aria-hidden="true"></i>
-          <span>Analyze Role Fit</span>
-        </button>
-        <div class="ai-fit-result" id="aiFitResult" hidden></div>
+    <div id="aiJdPane" hidden>
+      <div class="ai-chips">
+        <button type="button" data-jd="dotnet">Sample: .NET JD</button>
+        <button type="button" data-jd="aiml">Sample: AI/ML JD</button>
       </div>
+      <textarea id="jdText" rows="3" placeholder="Paste job description..."></textarea>
+      <button type="button" class="btn-lush btn-sm full-w" id="scoreJdBtn">Compute Role Fit</button>
+      <div id="jdScoreOut" class="jd-out" hidden></div>
     </div>
   </aside>
 
-  <!-- TOAST NOTIFICATION -->
-  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <div class="toast-chip" id="hudToast" role="status" aria-live="polite" hidden></div>
 
-  <script src="script.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="world3d.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
